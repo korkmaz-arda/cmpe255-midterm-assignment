@@ -1,0 +1,1 @@
+{"utc": "2026-12-14T06:36:23+00:00", "event": "refused", "agent": "evaluator", "detail": "model.joblib changed after it was frozen"}

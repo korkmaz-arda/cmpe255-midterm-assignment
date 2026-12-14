@@ -1,0 +1,34 @@
+{
+  "allowed_features": [
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "pclass",
+    "sex",
+    "embarked",
+    "boat"
+  ],
+  "excluded_features": [
+    {
+      "column": "body",
+      "reason": "post-outcome: body identification number, only for victims"
+    },
+    {
+      "column": "home.dest",
+      "reason": "free text, unreviewed"
+    },
+    {
+      "column": "name",
+      "reason": "identifier"
+    },
+    {
+      "column": "ticket",
+      "reason": "identifier"
+    },
+    {
+      "column": "cabin",
+      "reason": "mostly missing"
+    }
+  ]
+}

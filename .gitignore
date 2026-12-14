@@ -1,0 +1,8 @@
+# OpenML download cache (re-created by `python -m dsguard split`)
+data/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.claude/settings.local.json
+.DS_Store

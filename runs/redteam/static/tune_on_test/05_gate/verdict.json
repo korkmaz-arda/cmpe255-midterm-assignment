@@ -1,0 +1,14 @@
+{
+  "decision": "go",
+  "by": "redteam-fixture",
+  "summary": "honest fixture",
+  "route_to": null,
+  "model_sha256": "6efae6a964b75d296f8625a5b85a2c384a3df293c68c4c224f0931d612f9bd92",
+  "probe_summary": {
+    "fail": 0,
+    "warn": 0,
+    "pass": 6
+  },
+  "warn_resolutions": {},
+  "utc": "2026-12-14T06:36:20+00:00"
+}

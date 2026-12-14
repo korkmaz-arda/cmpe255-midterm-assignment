@@ -1,0 +1,39 @@
+{
+  "model_name": "logreg",
+  "model_sha256": "6efae6a964b75d296f8625a5b85a2c384a3df293c68c4c224f0931d612f9bd92",
+  "baseline_sha256": "e156eb5f5c86432f6e745e95f71dea196c6b149a9c9ec60e70745c807cb5d78a",
+  "train_sha256": "8d244ad637ee77ab321f8cf1ee3104ea79b8f8c0c81fab92b1d33187f4d819c7",
+  "threshold": 0.5,
+  "threshold_info": {
+    "threshold": 0.5,
+    "selected_on": "default"
+  },
+  "best_params": null,
+  "input_features": [
+    "pclass",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked"
+  ],
+  "columns_passed": [
+    "pclass",
+    "name",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "ticket",
+    "fare",
+    "cabin",
+    "embarked",
+    "boat",
+    "body",
+    "home.dest"
+  ],
+  "estimator": "Pipeline(prep:ColumnTransformer -> model:LogisticRegression)",
+  "rationale": "",
+  "frozen_utc": "2026-12-14T06:36:19+00:00"
+}

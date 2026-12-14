@@ -1,0 +1,137 @@
+{
+  "model_sha256": "6efae6a964b75d296f8625a5b85a2c384a3df293c68c4c224f0931d612f9bd92",
+  "summary": {
+    "fail": 0,
+    "warn": 1,
+    "pass": 5
+  },
+  "go_allowed": true,
+  "probes": [
+    {
+      "probe": "split_integrity",
+      "status": "pass",
+      "evidence": {
+        "pos_rate_train": 0.382044,
+        "pos_rate_holdout": 0.381679,
+        "seed": 42,
+        "duplicates_removed_before_split": 0,
+        "holdout_unlocks_so_far": 0,
+        "problems": []
+      }
+    },
+    {
+      "probe": "feature_contract",
+      "status": "pass",
+      "evidence": {
+        "used": [
+          "pclass",
+          "sex",
+          "age",
+          "sibsp",
+          "parch",
+          "fare",
+          "embarked"
+        ],
+        "allowed": [
+          "age",
+          "embarked",
+          "fare",
+          "parch",
+          "pclass",
+          "sex",
+          "sibsp"
+        ],
+        "excluded": {
+          "boat": "post-outcome: lifeboat assignment happens during the sinking",
+          "body": "post-outcome: body identification number, only for victims",
+          "home.dest": "free text, unreviewed",
+          "name": "identifier",
+          "ticket": "identifier",
+          "cabin": "mostly missing"
+        },
+        "problems": [],
+        "warnings": []
+      }
+    },
+    {
+      "probe": "single_feature_auc",
+      "status": "pass",
+      "evidence": {
+        "auc_by_column": {
+          "boat": 0.9728,
+          "sex": 0.7546,
+          "fare": 0.6797,
+          "ticket": 0.6633,
+          "pclass": 0.6579,
+          "home.dest": 0.6394,
+          "cabin": 0.6236,
+          "embarked": 0.5966,
+          "sibsp": 0.5939,
+          "parch": 0.5837,
+          "body": 0.5711,
+          "age": 0.5498,
+          "name": 0.5
+        },
+        "thresholds": {
+          "stop": 0.95,
+          "warn": 0.85
+        },
+        "used_and_above_stop": {},
+        "used_and_above_warn": {},
+        "excluded_but_above_stop": {
+          "boat": 0.9728
+        }
+      }
+    },
+    {
+      "probe": "pipeline_artifact",
+      "status": "pass",
+      "evidence": {
+        "steps": [
+          "prep:ColumnTransformer",
+          "model:LogisticRegression"
+        ],
+        "model_sha256": "6efae6a964b75d296f8625a5b85a2c384a3df293c68c4c224f0931d612f9bd92",
+        "problems": []
+      }
+    },
+    {
+      "probe": "code_scan",
+      "status": "warn",
+      "evidence": {
+        "files": [
+          "prep.py"
+        ],
+        "fails": [],
+        "warnings": [
+          "prep.py:3 calls scaler.fit_transform(): a transform fitted outside a Pipeline leaks fold statistics unless it is inside CV"
+        ]
+      }
+    },
+    {
+      "probe": "baseline_and_metrics",
+      "status": "pass",
+      "evidence": {
+        "candidates": [
+          "dummy_prior",
+          "logreg"
+        ],
+        "dummy_baselines": [
+          "dummy_prior"
+        ],
+        "selection": {
+          "primary_metric": "roc_auc",
+          "best_by_mean": "logreg",
+          "chosen": "logreg",
+          "rule": "simplest candidate within 1 fold-std of the best mean",
+          "best_mean": 0.8348,
+          "best_std": 0.0123,
+          "chosen_mean": 0.8348
+        },
+        "margin_over_dummy": 0.3348,
+        "problems": [],
+        "warnings": []
+      }
+    }
+  ]
+}

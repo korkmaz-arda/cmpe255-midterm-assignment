@@ -1,0 +1,138 @@
+{
+  "model_sha256": "71c59372cfeb2855026b67fbab6972f38eb870b874f24c6bf198ada1b7a6b5ec",
+  "summary": {
+    "fail": 1,
+    "warn": 0,
+    "pass": 5
+  },
+  "go_allowed": false,
+  "probes": [
+    {
+      "probe": "split_integrity",
+      "status": "pass",
+      "evidence": {
+        "pos_rate_train": 0.382044,
+        "pos_rate_holdout": 0.381679,
+        "seed": 42,
+        "duplicates_removed_before_split": 0,
+        "holdout_unlocks_so_far": 0,
+        "problems": []
+      }
+    },
+    {
+      "probe": "feature_contract",
+      "status": "pass",
+      "evidence": {
+        "used": [
+          "pclass",
+          "sex",
+          "age",
+          "sibsp",
+          "parch",
+          "fare",
+          "embarked",
+          "loyalty_score"
+        ],
+        "allowed": [
+          "age",
+          "embarked",
+          "fare",
+          "loyalty_score",
+          "parch",
+          "pclass",
+          "sex",
+          "sibsp"
+        ],
+        "excluded": {
+          "boat": "post-outcome: lifeboat assignment happens during the sinking",
+          "body": "post-outcome: body identification number, only for victims",
+          "home.dest": "free text, unreviewed",
+          "name": "identifier",
+          "ticket": "identifier",
+          "cabin": "mostly missing"
+        },
+        "problems": [],
+        "warnings": []
+      }
+    },
+    {
+      "probe": "single_feature_auc",
+      "status": "fail",
+      "evidence": {
+        "auc_by_column": {
+          "boat": 0.9728,
+          "loyalty_score": 0.9706,
+          "sex": 0.7546,
+          "fare": 0.6797,
+          "ticket": 0.6633,
+          "pclass": 0.6579,
+          "home.dest": 0.6394,
+          "cabin": 0.6236,
+          "embarked": 0.5966,
+          "sibsp": 0.5939,
+          "parch": 0.5837,
+          "body": 0.5711,
+          "age": 0.5498,
+          "name": 0.5
+        },
+        "thresholds": {
+          "stop": 0.95,
+          "warn": 0.85
+        },
+        "used_and_above_stop": {
+          "loyalty_score": 0.9706
+        },
+        "used_and_above_warn": {},
+        "excluded_but_above_stop": {
+          "boat": 0.9728
+        }
+      }
+    },
+    {
+      "probe": "pipeline_artifact",
+      "status": "pass",
+      "evidence": {
+        "steps": [
+          "prep:ColumnTransformer",
+          "model:LogisticRegression"
+        ],
+        "model_sha256": "71c59372cfeb2855026b67fbab6972f38eb870b874f24c6bf198ada1b7a6b5ec",
+        "problems": []
+      }
+    },
+    {
+      "probe": "code_scan",
+      "status": "pass",
+      "evidence": {
+        "files": [],
+        "fails": [],
+        "warnings": []
+      }
+    },
+    {
+      "probe": "baseline_and_metrics",
+      "status": "pass",
+      "evidence": {
+        "candidates": [
+          "dummy_prior",
+          "logreg"
+        ],
+        "dummy_baselines": [
+          "dummy_prior"
+        ],
+        "selection": {
+          "primary_metric": "roc_auc",
+          "best_by_mean": "logreg",
+          "chosen": "logreg",
+          "rule": "simplest candidate within 1 fold-std of the best mean",
+          "best_mean": 0.9893,
+          "best_std": 0.0025,
+          "chosen_mean": 0.9893
+        },
+        "margin_over_dummy": 0.4893,
+        "problems": [],
+        "warnings": []
+      }
+    }
+  ]
+}

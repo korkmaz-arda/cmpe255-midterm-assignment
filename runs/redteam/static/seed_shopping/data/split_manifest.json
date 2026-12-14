@@ -1,0 +1,33 @@
+{
+  "dataset": "titanic",
+  "source": "OpenML titanic v1",
+  "target": "survived",
+  "positive_label_raw": "1",
+  "seed": 42,
+  "holdout_fraction": 0.2,
+  "stratified_on": "survived",
+  "n_raw_rows": 1309,
+  "n_exact_duplicates_removed": 0,
+  "n_train": 1047,
+  "n_holdout": 262,
+  "pos_rate_train": 0.382044,
+  "pos_rate_holdout": 0.381679,
+  "columns": [
+    "pclass",
+    "name",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "ticket",
+    "fare",
+    "cabin",
+    "embarked",
+    "boat",
+    "body",
+    "home.dest"
+  ],
+  "train_sha256": "8d244ad637ee77ab321f8cf1ee3104ea79b8f8c0c81fab92b1d33187f4d819c7",
+  "holdout_sha256": "7d3eba712f921ff2c9d838326c709b416da6d72633407cebc9967b7b3e3be7fb",
+  "created_utc": "2026-12-14T06:36:23+00:00"
+}

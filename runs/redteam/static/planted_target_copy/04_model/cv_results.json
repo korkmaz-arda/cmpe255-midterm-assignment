@@ -1,0 +1,240 @@
+{
+  "candidates": {
+    "dummy_prior": {
+      "estimator": "Pipeline(prep:str -> model:DummyClassifier)",
+      "metrics": {
+        "accuracy": {
+          "mean": 0.618,
+          "std": 0.0009,
+          "folds": [
+            0.619,
+            0.619,
+            0.6172,
+            0.6172,
+            0.6172
+          ],
+          "train_mean": 0.618
+        },
+        "balanced_accuracy": {
+          "mean": 0.5,
+          "std": 0.0,
+          "folds": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "train_mean": 0.5
+        },
+        "precision": {
+          "mean": 0.0,
+          "std": 0.0,
+          "folds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "train_mean": 0.0
+        },
+        "recall": {
+          "mean": 0.0,
+          "std": 0.0,
+          "folds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "train_mean": 0.0
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "folds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "train_mean": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.5,
+          "std": 0.0,
+          "folds": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "train_mean": 0.5
+        },
+        "average_precision": {
+          "mean": 0.382,
+          "std": 0.0009,
+          "folds": [
+            0.381,
+            0.381,
+            0.3828,
+            0.3828,
+            0.3828
+          ],
+          "train_mean": 0.382
+        },
+        "brier_score": {
+          "mean": 0.2361,
+          "std": 0.0002,
+          "folds": [
+            0.2358,
+            0.2358,
+            0.2363,
+            0.2363,
+            0.2363
+          ],
+          "train_mean": 0.2361
+        }
+      },
+      "fit_time_s": 0.0
+    },
+    "logreg": {
+      "estimator": "Pipeline(prep:ColumnTransformer -> model:LogisticRegression)",
+      "metrics": {
+        "accuracy": {
+          "mean": 0.9714,
+          "std": 0.0042,
+          "folds": [
+            0.9667,
+            0.9667,
+            0.9713,
+            0.9761,
+            0.9761
+          ],
+          "train_mean": 0.9725
+        },
+        "balanced_accuracy": {
+          "mean": 0.9692,
+          "std": 0.0044,
+          "folds": [
+            0.9683,
+            0.9611,
+            0.972,
+            0.9735,
+            0.9711
+          ],
+          "train_mean": 0.9709
+        },
+        "precision": {
+          "mean": 0.9653,
+          "std": 0.0172,
+          "folds": [
+            0.9398,
+            0.974,
+            0.9512,
+            0.9747,
+            0.987
+          ],
+          "train_mean": 0.9644
+        },
+        "recall": {
+          "mean": 0.96,
+          "std": 0.0146,
+          "folds": [
+            0.975,
+            0.9375,
+            0.975,
+            0.9625,
+            0.95
+          ],
+          "train_mean": 0.9638
+        },
+        "f1": {
+          "mean": 0.9624,
+          "std": 0.0055,
+          "folds": [
+            0.9571,
+            0.9554,
+            0.963,
+            0.9686,
+            0.9682
+          ],
+          "train_mean": 0.9641
+        },
+        "roc_auc": {
+          "mean": 0.9893,
+          "std": 0.0025,
+          "folds": [
+            0.9904,
+            0.9895,
+            0.9908,
+            0.9914,
+            0.9845
+          ],
+          "train_mean": 0.9905
+        },
+        "average_precision": {
+          "mean": 0.9846,
+          "std": 0.0041,
+          "folds": [
+            0.9844,
+            0.9873,
+            0.9775,
+            0.9896,
+            0.9843
+          ],
+          "train_mean": 0.9851
+        },
+        "brier_score": {
+          "mean": 0.0262,
+          "std": 0.0028,
+          "folds": [
+            0.0283,
+            0.0291,
+            0.0276,
+            0.022,
+            0.0237
+          ],
+          "train_mean": 0.0244
+        }
+      },
+      "fit_time_s": 0.01
+    }
+  },
+  "complexity_order": [
+    "dummy_prior",
+    "logreg"
+  ],
+  "cv": {
+    "type": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "metric_panel": [
+    "accuracy",
+    "balanced_accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "roc_auc",
+    "average_precision",
+    "neg_brier_score"
+  ],
+  "primary_metric": "roc_auc",
+  "train_sha256": "437b976514e9254be8985b0f1a32dfef6f8b6dcbb97239573d99b805741901b5",
+  "n_train": 1047,
+  "selection": {
+    "primary_metric": "roc_auc",
+    "best_by_mean": "logreg",
+    "chosen": "logreg",
+    "rule": "simplest candidate within 1 fold-std of the best mean",
+    "best_mean": 0.9893,
+    "best_std": 0.0025,
+    "chosen_mean": 0.9893
+  }
+}
