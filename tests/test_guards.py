@@ -114,3 +114,11 @@ def test_redteam_suite_catches_everything(tmp_path):
     rep = redteam.run_suite(tmp_path / "rt")
     missed = [a["attack"] for a in rep["attacks"] if not a["caught"]]
     assert not missed, missed
+
+
+def test_gap_check_uses_combined_se():
+    from dsguard.evaluate import gap_check
+    honest = gap_check(0.850, 0.010, 0.887, [0.838, 0.927])      # Titanic: noisy 262-row hold-out
+    assert honest["gap_in_cv_std"] > 3 and honest["flag"] == "consistent with CV"
+    leaky = gap_check(0.850, 0.010, 0.990, [0.980, 0.997])       # far above CV with a tight CI
+    assert leaky["flag"].startswith("suspiciously better")

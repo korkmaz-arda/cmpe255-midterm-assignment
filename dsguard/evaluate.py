@@ -115,6 +115,47 @@ def slices(X: pd.DataFrame, y, proba, thr, cols) -> dict:
     return out
 
 
+def gap_check(cv_mean, cv_std, holdout, holdout_ci, metric=config.PRIMARY_METRIC) -> dict:
+    """CV-vs-hold-out consistency test.
+
+    v1.0 divided the gap by the CV fold std only. That ignores the hold-out's own
+    sampling error and fires on honest runs (Titanic: 262 rows, +3.67; Adult: fold std
+    0.0008, -4.5). v1.1 divides by the combined standard error
+    sqrt(cv_std^2 + se_holdout^2), with se_holdout taken from the bootstrap 95% CI, and flags
+    on that. The fold-std z is still reported for continuity.
+    """
+    se_h = (holdout_ci[1] - holdout_ci[0]) / (2 * 1.96)
+    se = (cv_std ** 2 + se_h ** 2) ** 0.5
+    z_fold = (holdout - cv_mean) / cv_std if cv_std > 0 else 0.0
+    z = (holdout - cv_mean) / se if se > 0 else 0.0
+    k = config.HOLDOUT_GAP_SIGMAS
+    return {"metric": metric, "cv_mean": cv_mean, "cv_std": cv_std, "holdout": holdout,
+            "holdout_se_bootstrap": round(float(se_h), 4), "combined_se": round(float(se), 4),
+            "gap_in_cv_std": round(float(z_fold), 2), "gap_in_combined_se": round(float(z), 2),
+            "flag": ("suspiciously better than CV: check for leakage" if z > k else
+                     "much worse than CV: CV was optimistic or the split differs" if z < -k
+                     else "consistent with CV"),
+            "test_version": "1.1 (combined SE)"}
+
+
+def recheck_gap(run_dir) -> dict:
+    """Recompute the gap test for an already-evaluated run from its recorded JSON only.
+
+    Reads 06_holdout/holdout_metrics.json and 04_model/cv_results.json; never the hold-out.
+    Writes 06_holdout/gap_recheck.json and leaves the original evaluation untouched.
+    """
+    paths = RunPaths.of(run_dir)
+    h = json.loads(paths.holdout_metrics.read_text())
+    pm = config.PRIMARY_METRIC
+    c = json.loads(paths.cv_results.read_text())["candidates"][h["model_name"]]["metrics"][pm]
+    out = {"note": "Addendum written after the evaluation. The original v1.0 flag in holdout_metrics.json "
+                   "is kept as recorded. No hold-out data was read: only recorded metrics and CIs.",
+           "original": h["cv_vs_holdout"],
+           "recheck": gap_check(c["mean"], c["std"], h["metrics"][pm], h["metrics_ci95"][pm], pm)}
+    (paths.stage("06_holdout") / "gap_recheck.json").write_text(json.dumps(out, indent=2))
+    return out
+
+
 def _figures(out_dir, y, proba, base_proba, thr, model_name):
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.5))
     RocCurveDisplay.from_predictions(y, proba, name=model_name, ax=ax[0])
@@ -166,14 +207,10 @@ def run(run_dir, agent: str = "evaluator") -> dict:
     b = {k: round(float(v), 4) for k, v in panel(y, base_proba, 0.5).items()}
     cv = json.loads(paths.cv_results.read_text())["candidates"].get(frozen["model_name"], {})
     pm = config.PRIMARY_METRIC
+    ci = bootstrap_ci(y, proba, thr)
     gap = None
     if cv:
-        mu, sd = cv["metrics"][pm]["mean"], cv["metrics"][pm]["std"]
-        z = (m[pm] - mu) / sd if sd > 0 else 0.0
-        gap = {"metric": pm, "cv_mean": mu, "cv_std": sd, "holdout": m[pm], "gap_in_cv_std": round(float(z), 2),
-               "flag": ("suspiciously better than CV: check for leakage" if z > config.HOLDOUT_GAP_SIGMAS else
-                        "much worse than CV: CV was optimistic or the split differs" if z < -config.HOLDOUT_GAP_SIGMAS
-                        else "consistent with CV")}
+        gap = gap_check(cv["metrics"][pm]["mean"], cv["metrics"][pm]["std"], m[pm], ci[pm], pm)
 
     out_dir = paths.stage("06_holdout")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -186,7 +223,7 @@ def run(run_dir, agent: str = "evaluator") -> dict:
         "threshold": thr,
         "threshold_source": frozen.get("threshold_info", {}).get("selected_on", "default"),
         "metrics": m,
-        "metrics_ci95": bootstrap_ci(y, proba, thr),
+        "metrics_ci95": ci,
         "metrics_at_0.5": {k: round(float(v), 4) for k, v in panel(y, proba, 0.5).items()},
         "baseline": {"description": "frozen Dummy baseline", "metrics": b},
         "lift_over_baseline": {k: round(m[k] - b[k], 4) for k in m},

@@ -36,7 +36,7 @@ def main(argv=None) -> int:
     s.add_argument("--run", required=True)
     s.add_argument("--force", action="store_true")
 
-    for name in ("status", "probe", "evaluate"):
+    for name in ("status", "probe", "evaluate", "recheck-gap"):
         q = sub.add_parser(name)
         q.add_argument("--run", required=True)
 
@@ -88,6 +88,9 @@ def main(argv=None) -> int:
         except HoldoutLocked as exc:
             print(f"REFUSED: {exc}", file=sys.stderr)
             return 3
+    elif a.cmd == "recheck-gap":
+        from .evaluate import recheck_gap
+        print(json.dumps(recheck_gap(a.run), indent=2))
     elif a.cmd == "check-report":
         from pathlib import Path
 

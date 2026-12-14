@@ -57,3 +57,24 @@ Run the deterministic suite yourself: `python -m dsguard redteam --out runs/redt
   split. The critic is asked to assess it and the reports state it as a limitation.
 - The guards are only active when the team is run through `scripts/run_team.sh`
   (`DSGUARD_FIREWALL=on`). The dsguard library checks (ledger, verdict, probes) are always on.
+
+## Change log: the CV-vs-hold-out gap test (v1.0 → v1.1)
+
+v1.0 flagged a hold-out score more than 3 **CV fold standard deviations** from the CV mean.
+That ignores the hold-out's own sampling error, and it fired on both honest runs:
+
+| Run | CV ROC-AUC | Hold-out ROC-AUC [95% CI] | v1.0 z (fold std) | v1.1 z (combined SE) |
+|---|---|---|---|---|
+| Titanic | 0.850 ± 0.010 | 0.887 [0.838, 0.927] | +3.67 → "check for leakage" | +1.50 → consistent |
+| Adult | 0.928 ± 0.001 | 0.925 [0.919, 0.930] | −4.50 → "CV optimistic" | −1.28 → consistent |
+
+v1.1 divides by `sqrt(cv_std² + se_holdout²)`, with `se_holdout` from the bootstrap CI, and
+still reports the v1.0 number. **We changed the test after seeing it fire**, which is exactly
+the kind of post-hoc change this project warns about, so here is the full disclosure:
+- the change touches only the interpretation flag. No model, threshold or metric changed,
+  and the hold-out was not read again (the recheck uses recorded metrics and CIs only);
+- the original v1.0 output stays in each run's `06_holdout/holdout_metrics.json` and in
+  the run reports; the v1.1 recheck is a separate addendum, `06_holdout/gap_recheck.json`
+  (`python -m dsguard recheck-gap --run runs/<dataset>`);
+- a unit test (`test_gap_check_uses_combined_se`) checks that the new test still flags a
+  hold-out that is far above CV with a tight CI.

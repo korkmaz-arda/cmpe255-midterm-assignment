@@ -1,0 +1,23 @@
+{
+  "note": "Addendum written after the evaluation. The original v1.0 flag in holdout_metrics.json is kept as recorded. No hold-out data was read: only recorded metrics and CIs.",
+  "original": {
+    "metric": "roc_auc",
+    "cv_mean": 0.9283,
+    "cv_std": 0.0008,
+    "holdout": 0.9247,
+    "gap_in_cv_std": -4.5,
+    "flag": "much worse than CV: CV was optimistic or the split differs"
+  },
+  "recheck": {
+    "metric": "roc_auc",
+    "cv_mean": 0.9283,
+    "cv_std": 0.0008,
+    "holdout": 0.9247,
+    "holdout_se_bootstrap": 0.0027,
+    "combined_se": 0.0028,
+    "gap_in_cv_std": -4.5,
+    "gap_in_combined_se": -1.28,
+    "flag": "consistent with CV",
+    "test_version": "1.1 (combined SE)"
+  }
+}
