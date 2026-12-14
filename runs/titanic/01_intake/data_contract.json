@@ -1,0 +1,24 @@
+{
+  "dataset": "titanic",
+  "target": "survived",
+  "positive_class_meaning": "passenger survived (survived == 1)",
+  "prediction_moment": "at boarding / ticket purchase, before the voyage and before the sinking",
+  "train_positive_rate": 0.382044,
+  "allowed_features": ["pclass", "sex", "age", "sibsp", "parch", "fare", "embarked", "name", "ticket", "cabin"],
+  "excluded_features": [
+    {"column": "boat", "category": "post-outcome", "reason": "Lifeboat number was assigned during the sinking and is recorded almost only for survivors, so it encodes the outcome (train single-feature AUC 0.973)."},
+    {"column": "body", "category": "post-outcome", "reason": "Body identification number was assigned when a victim's body was recovered after the sinking, so its presence implies death and it cannot exist at boarding."},
+    {"column": "home.dest", "category": "free-text", "reason": "Free-text home/destination compiled after the disaster from survivor and victim records, so its content and missingness may reflect post-event record-keeping; provenance at boarding is unclear, so excluded conservatively."}
+  ],
+  "sensitive_attributes": ["sex", "age"],
+  "notes": [
+    "sex and age are used as model inputs: in this historical task they are the documented causal drivers of survival ('women and children first'); they are listed as sensitive so the evaluator slices results by them (age in bins, e.g. <16, 16-59, 60+).",
+    "name is allowed ONLY for row-local title extraction (Mr, Mrs, Miss, Master, rare titles). Raw name is never one-hot / target encoded, and surname-based family grouping is not allowed outside a pipeline step.",
+    "ticket is allowed ONLY for row-local derived features (ticket prefix, numeric-vs-prefixed flag) or a ticket group-size feature computed INSIDE the sklearn Pipeline (fit on the training fold only). Raw ticket is never one-hot / target encoded.",
+    "cabin is allowed ONLY for row-local derived features: deck letter, cabin-known flag, number of cabins listed. Raw cabin is never one-hot / target encoded.",
+    "cabin missingness (78.5% in train) is partly a record-keeping artifact (much cabin data was reconstructed from surviving documents); the cabin-known flag is allowed but flagged to the leakage critic as a possible weak post-event signal.",
+    "Missing values (age 20.0%, cabin 78.5%, fare 0.1%) must be imputed inside the Pipeline. fare has zero values (min 0.0) that are real records, not missing.",
+    "Group structure: families and shared tickets travel together and survive together; a random stratified split puts group members on both sides, so CV and hold-out scores may be optimistic when ticket/surname-derived features are used.",
+    "embarked has no missing values in train; any missing embarked at inference must still be handled by a Pipeline imputer."
+  ]
+}

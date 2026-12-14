@@ -1,0 +1,2 @@
+{"utc": "2026-12-14T07:52:54+00:00", "event": "unlock", "agent": "evaluator", "detail": "one-shot hold-out evaluation", "model_sha256": "aea35674f39304de0de931ab2758d1589ec0766d06faac1b387da9d71a2b7c2d", "holdout_sha256": "7d3eba712f921ff2c9d838326c709b416da6d72633407cebc9967b7b3e3be7fb"}
+{"utc": "2026-12-14T07:52:59+00:00", "event": "evaluated", "agent": "evaluator", "detail": "metrics written to 06_holdout/holdout_metrics.json", "model_sha256": "aea35674f39304de0de931ab2758d1589ec0766d06faac1b387da9d71a2b7c2d"}

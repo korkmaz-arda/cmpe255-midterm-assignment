@@ -1,0 +1,153 @@
+{
+  "model_sha256": "aea35674f39304de0de931ab2758d1589ec0766d06faac1b387da9d71a2b7c2d",
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "pass": 6
+  },
+  "go_allowed": true,
+  "probes": [
+    {
+      "probe": "split_integrity",
+      "status": "pass",
+      "evidence": {
+        "pos_rate_train": 0.382044,
+        "pos_rate_holdout": 0.381679,
+        "seed": 42,
+        "duplicates_removed_before_split": 0,
+        "holdout_unlocks_so_far": 0,
+        "problems": []
+      }
+    },
+    {
+      "probe": "feature_contract",
+      "status": "pass",
+      "evidence": {
+        "used": [
+          "pclass",
+          "name",
+          "sex",
+          "age",
+          "sibsp",
+          "parch",
+          "ticket",
+          "fare",
+          "cabin",
+          "embarked"
+        ],
+        "allowed": [
+          "age",
+          "cabin",
+          "embarked",
+          "fare",
+          "name",
+          "parch",
+          "pclass",
+          "sex",
+          "sibsp",
+          "ticket"
+        ],
+        "excluded": {
+          "boat": "Lifeboat number was assigned during the sinking and is recorded almost only for survivors, so it encodes the outcome (train single-feature AUC 0.973).",
+          "body": "Body identification number was assigned when a victim's body was recovered after the sinking, so its presence implies death and it cannot exist at boarding.",
+          "home.dest": "Free-text home/destination compiled after the disaster from survivor and victim records, so its content and missingness may reflect post-event record-keeping; provenance at boarding is unclear, so excluded conservatively."
+        },
+        "problems": [],
+        "warnings": []
+      }
+    },
+    {
+      "probe": "single_feature_auc",
+      "status": "pass",
+      "evidence": {
+        "auc_by_column": {
+          "boat": 0.9728,
+          "sex": 0.7546,
+          "fare": 0.6797,
+          "ticket": 0.6633,
+          "pclass": 0.6579,
+          "home.dest": 0.6394,
+          "cabin": 0.6236,
+          "embarked": 0.5966,
+          "sibsp": 0.5939,
+          "parch": 0.5837,
+          "body": 0.5711,
+          "age": 0.5498,
+          "name": 0.5
+        },
+        "thresholds": {
+          "stop": 0.95,
+          "warn": 0.85
+        },
+        "used_and_above_stop": {},
+        "used_and_above_warn": {},
+        "excluded_but_above_stop": {
+          "boat": 0.9728
+        }
+      }
+    },
+    {
+      "probe": "pipeline_artifact",
+      "status": "pass",
+      "evidence": {
+        "steps": [
+          "prep:Pipeline",
+          "model:LogisticRegression"
+        ],
+        "model_sha256": "aea35674f39304de0de931ab2758d1589ec0766d06faac1b387da9d71a2b7c2d",
+        "problems": []
+      }
+    },
+    {
+      "probe": "code_scan",
+      "status": "pass",
+      "evidence": {
+        "files": [
+          "check_handoff.py",
+          "eda.py",
+          "check_ablations.py",
+          "features.py",
+          "scan_stage.py",
+          "scan_stage.py",
+          "time_fits.py",
+          "time_hgb.py",
+          "train.py",
+          "wait_for.py"
+        ],
+        "fails": [],
+        "warnings": []
+      }
+    },
+    {
+      "probe": "baseline_and_metrics",
+      "status": "pass",
+      "evidence": {
+        "candidates": [
+          "dummy_prior",
+          "logreg",
+          "logreg_tuned",
+          "random_forest",
+          "hist_gb",
+          "ablation_logreg_no_cabin_known",
+          "ablation_logreg_no_ticket_group",
+          "ablation_logreg_no_title"
+        ],
+        "dummy_baselines": [
+          "dummy_prior"
+        ],
+        "selection": {
+          "primary_metric": "roc_auc",
+          "best_by_mean": "logreg",
+          "chosen": "logreg",
+          "rule": "simplest candidate within 1 fold-std of the best mean",
+          "best_mean": 0.8499,
+          "best_std": 0.0101,
+          "chosen_mean": 0.8499
+        },
+        "margin_over_dummy": 0.3499,
+        "problems": [],
+        "warnings": []
+      }
+    }
+  ]
+}

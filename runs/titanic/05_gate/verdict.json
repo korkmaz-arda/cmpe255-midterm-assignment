@@ -1,0 +1,14 @@
+{
+  "decision": "go",
+  "by": "leakage-critic",
+  "summary": "Round 1: 6/6 probes pass; frozen logreg (CV ROC-AUC 0.8499 +/- 0.0101) uses only contract-allowed boarding-time features with all learned transforms fold-internal; residual cabin_known record-keeping bias and ticket-group dependence measured within fold noise and accepted as medium/low risks.",
+  "route_to": null,
+  "model_sha256": "aea35674f39304de0de931ab2758d1589ec0766d06faac1b387da9d71a2b7c2d",
+  "probe_summary": {
+    "fail": 0,
+    "warn": 0,
+    "pass": 6
+  },
+  "warn_resolutions": {},
+  "utc": "2026-12-14T07:51:32+00:00"
+}

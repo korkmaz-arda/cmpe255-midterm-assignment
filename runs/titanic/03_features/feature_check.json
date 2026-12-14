@@ -1,0 +1,55 @@
+{
+  "status": "pass",
+  "problems": [],
+  "kinds": {
+    "linear": {
+      "output_width": 27,
+      "nan_after_transform": 0,
+      "logreg_cv_auc_mean": 0.8499,
+      "logreg_cv_auc_std": 0.0101,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "ticket",
+        "fare",
+        "cabin",
+        "embarked"
+      ]
+    },
+    "tree": {
+      "output_width": 14,
+      "nan_after_transform": 0,
+      "logreg_cv_auc_mean": 0.8388,
+      "logreg_cv_auc_std": 0.0141,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "ticket",
+        "fare",
+        "cabin",
+        "embarked"
+      ]
+    }
+  },
+  "code_scan_warnings": [],
+  "raw_inputs": [
+    "pclass",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked",
+    "name",
+    "ticket",
+    "cabin"
+  ]
+}

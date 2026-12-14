@@ -1,0 +1,287 @@
+{
+  "dataset": "titanic",
+  "computed_on": "train split only",
+  "n_rows": 1047,
+  "n_columns": 13,
+  "target": "survived",
+  "positive_rate": 0.382,
+  "columns": {
+    "pclass": {
+      "dtype": "numeric",
+      "missing_pct": 0.0,
+      "n_unique": 3,
+      "unique_ratio": 0.0029,
+      "examples": [
+        "3",
+        "2",
+        "1"
+      ],
+      "single_feature_cv_auc": 0.6579,
+      "flag": "",
+      "mean": 2.3142,
+      "std": 0.8317,
+      "min": 1.0,
+      "50%": 3.0,
+      "max": 3.0
+    },
+    "name": {
+      "dtype": "categorical/text",
+      "missing_pct": 0.0,
+      "n_unique": 1047,
+      "unique_ratio": 1.0,
+      "examples": [
+        "McCarthy, Miss. Catherine 'Katie'",
+        "del Carlo, Mrs. Sebastiano (Argenia Genovesi)",
+        "Andersson, Miss. Sigrid Elisabeth",
+        "Saad, Mr. Khalil",
+        "Abelseth, Miss. Karen Marie"
+      ],
+      "single_feature_cv_auc": 0.5,
+      "flag": "identifier-like (unique per row)",
+      "top_values": {
+        "McCarthy, Miss. Catherine 'Katie'": 1,
+        "Colley, Mr. Edward Pomeroy": 1,
+        "Sdycoff, Mr. Todor": 1,
+        "Laroche, Miss. Louise": 1,
+        "Hale, Mr. Reginald": 1,
+        "Ware, Mr. Frederick": 1,
+        "Sundman, Mr. Johan Julian": 1,
+        "Foley, Mr. Joseph": 1
+      }
+    },
+    "sex": {
+      "dtype": "categorical/text",
+      "missing_pct": 0.0,
+      "n_unique": 2,
+      "unique_ratio": 0.0019,
+      "examples": [
+        "female",
+        "male"
+      ],
+      "single_feature_cv_auc": 0.7546,
+      "flag": "",
+      "top_values": {
+        "male": 675,
+        "female": 372
+      }
+    },
+    "age": {
+      "dtype": "numeric",
+      "missing_pct": 19.96,
+      "n_unique": 92,
+      "unique_ratio": 0.0879,
+      "examples": [
+        "24.0",
+        "11.0",
+        "25.0",
+        "16.0",
+        "20.0"
+      ],
+      "single_feature_cv_auc": 0.5498,
+      "flag": "",
+      "mean": 29.6043,
+      "std": 14.3627,
+      "min": 0.3333,
+      "50%": 28.0,
+      "max": 80.0
+    },
+    "sibsp": {
+      "dtype": "numeric",
+      "missing_pct": 0.0,
+      "n_unique": 7,
+      "unique_ratio": 0.0067,
+      "examples": [
+        "0",
+        "1",
+        "4",
+        "2",
+        "3"
+      ],
+      "single_feature_cv_auc": 0.5939,
+      "flag": "",
+      "mean": 0.4842,
+      "std": 1.0102,
+      "min": 0.0,
+      "50%": 0.0,
+      "max": 8.0
+    },
+    "parch": {
+      "dtype": "numeric",
+      "missing_pct": 0.0,
+      "n_unique": 7,
+      "unique_ratio": 0.0067,
+      "examples": [
+        "0",
+        "2",
+        "1",
+        "5",
+        "3"
+      ],
+      "single_feature_cv_auc": 0.5837,
+      "flag": "",
+      "mean": 0.3859,
+      "std": 0.8625,
+      "min": 0.0,
+      "50%": 0.0,
+      "max": 9.0
+    },
+    "ticket": {
+      "dtype": "categorical/text",
+      "missing_pct": 0.0,
+      "n_unique": 789,
+      "unique_ratio": 0.7536,
+      "examples": [
+        "383123",
+        "SC/PARIS 2167",
+        "347082",
+        "2672",
+        "348125"
+      ],
+      "single_feature_cv_auc": 0.6633,
+      "flag": "",
+      "top_values": {
+        "347077": 7,
+        "1601": 7,
+        "CA. 2343": 7,
+        "PC 17608": 6,
+        "347082": 6,
+        "CA 2144": 6,
+        "3101295": 6,
+        "W./C. 6608": 5
+      }
+    },
+    "fare": {
+      "dtype": "numeric",
+      "missing_pct": 0.1,
+      "n_unique": 263,
+      "unique_ratio": 0.2512,
+      "examples": [
+        "7.75",
+        "27.7208",
+        "31.275",
+        "7.225",
+        "7.65"
+      ],
+      "single_feature_cv_auc": 0.6797,
+      "flag": "",
+      "mean": 32.1668,
+      "std": 48.9158,
+      "min": 0.0,
+      "50%": 13.8166,
+      "max": 512.3292
+    },
+    "cabin": {
+      "dtype": "categorical/text",
+      "missing_pct": 78.51,
+      "n_unique": 155,
+      "unique_ratio": 0.148,
+      "examples": [
+        "F G63",
+        "C47",
+        "B19",
+        "C23 C25 C27",
+        "E68"
+      ],
+      "single_feature_cv_auc": 0.6236,
+      "flag": "",
+      "top_values": {
+        "C23 C25 C27": 5,
+        "B96 B98": 4,
+        "B57 B59 B63 B66": 4,
+        "C78": 4,
+        "F4": 3,
+        "G6": 3,
+        "D": 3,
+        "E101": 3
+      }
+    },
+    "embarked": {
+      "dtype": "categorical/text",
+      "missing_pct": 0.0,
+      "n_unique": 3,
+      "unique_ratio": 0.0029,
+      "examples": [
+        "Q",
+        "C",
+        "S"
+      ],
+      "single_feature_cv_auc": 0.5966,
+      "flag": "",
+      "top_values": {
+        "S": 730,
+        "C": 214,
+        "Q": 103
+      }
+    },
+    "boat": {
+      "dtype": "categorical/text",
+      "missing_pct": 62.85,
+      "n_unique": 26,
+      "unique_ratio": 0.0248,
+      "examples": [
+        "15 16",
+        "12",
+        "16",
+        "A",
+        "7"
+      ],
+      "single_feature_cv_auc": 0.9728,
+      "flag": "STOP-level: suspect leakage",
+      "top_values": {
+        "C": 35,
+        "15": 32,
+        "13": 29,
+        "10": 26,
+        "14": 26,
+        "4": 24,
+        "5": 23,
+        "7": 21
+      }
+    },
+    "body": {
+      "dtype": "numeric",
+      "missing_pct": 91.21,
+      "n_unique": 92,
+      "unique_ratio": 0.0879,
+      "examples": [
+        "148.0",
+        "245.0",
+        "299.0",
+        "4.0",
+        "196.0"
+      ],
+      "single_feature_cv_auc": 0.5711,
+      "flag": "",
+      "mean": 171.5761,
+      "std": 95.9314,
+      "min": 4.0,
+      "50%": 170.0,
+      "max": 328.0
+    },
+    "home.dest": {
+      "dtype": "categorical/text",
+      "missing_pct": 42.98,
+      "n_unique": 329,
+      "unique_ratio": 0.3142,
+      "examples": [
+        "Lucca, Italy / California",
+        "Sweden Winnipeg, MN",
+        "Norway Los Angeles, CA",
+        "Perkins County, SD",
+        "San Francisco, CA"
+      ],
+      "single_feature_cv_auc": 0.6394,
+      "flag": "",
+      "top_values": {
+        "New York, NY": 46,
+        "London": 12,
+        "Montreal, PQ": 10,
+        "Winnipeg, MB": 7,
+        "Cornwall / Akron, OH": 7,
+        "Brooklyn, NY": 7,
+        "Philadelphia, PA": 7,
+        "Wiltshire, England Niagara Falls, NY": 6
+      }
+    }
+  }
+}

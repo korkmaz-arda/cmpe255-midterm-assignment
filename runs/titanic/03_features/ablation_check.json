@@ -1,0 +1,98 @@
+{
+  "ablations": {
+    "linear:base": {
+      "logreg_cv_auc_mean": 0.8499,
+      "logreg_cv_auc_std": 0.0101
+    },
+    "linear:no_cabin_known": {
+      "logreg_cv_auc_mean": 0.8472,
+      "logreg_cv_auc_std": 0.0072
+    },
+    "linear:no_title": {
+      "logreg_cv_auc_mean": 0.8462,
+      "logreg_cv_auc_std": 0.0085
+    },
+    "linear:no_family": {
+      "logreg_cv_auc_mean": 0.8427,
+      "logreg_cv_auc_std": 0.0071
+    },
+    "linear:no_ticket_group": {
+      "logreg_cv_auc_mean": 0.8474,
+      "logreg_cv_auc_std": 0.0079
+    },
+    "linear:no_fare_per_person": {
+      "logreg_cv_auc_mean": 0.8499,
+      "logreg_cv_auc_std": 0.0098
+    },
+    "linear:no_is_child": {
+      "logreg_cv_auc_mean": 0.8503,
+      "logreg_cv_auc_std": 0.0101
+    },
+    "linear:no_age_missing": {
+      "logreg_cv_auc_mean": 0.8504,
+      "logreg_cv_auc_std": 0.0093
+    },
+    "linear:no_embarked": {
+      "logreg_cv_auc_mean": 0.8499,
+      "logreg_cv_auc_std": 0.012
+    },
+    "linear:age_median_impute": {
+      "logreg_cv_auc_mean": 0.8497,
+      "logreg_cv_auc_std": 0.0085
+    },
+    "linear:raw_fare_linear": {
+      "logreg_cv_auc_mean": 0.8499,
+      "logreg_cv_auc_std": 0.009
+    },
+    "tree:base": {
+      "logreg_cv_auc_mean": 0.8388,
+      "logreg_cv_auc_std": 0.0141
+    },
+    "tree:no_cabin_known": {
+      "logreg_cv_auc_mean": 0.837,
+      "logreg_cv_auc_std": 0.0102
+    },
+    "tree:no_title": {
+      "logreg_cv_auc_mean": 0.8391,
+      "logreg_cv_auc_std": 0.0128
+    },
+    "tree:no_family": {
+      "logreg_cv_auc_mean": 0.8388,
+      "logreg_cv_auc_std": 0.0139
+    },
+    "tree:no_ticket_group": {
+      "logreg_cv_auc_mean": 0.8394,
+      "logreg_cv_auc_std": 0.0133
+    },
+    "tree:no_fare_per_person": {
+      "logreg_cv_auc_mean": 0.8395,
+      "logreg_cv_auc_std": 0.0137
+    },
+    "tree:no_is_child": {
+      "logreg_cv_auc_mean": 0.8372,
+      "logreg_cv_auc_std": 0.0124
+    },
+    "tree:no_age_missing": {
+      "logreg_cv_auc_mean": 0.8404,
+      "logreg_cv_auc_std": 0.0157
+    },
+    "tree:no_embarked": {
+      "logreg_cv_auc_mean": 0.8383,
+      "logreg_cv_auc_std": 0.0147
+    },
+    "tree:age_median_impute": {
+      "logreg_cv_auc_mean": 0.8378,
+      "logreg_cv_auc_std": 0.0142
+    }
+  },
+  "checks": {
+    "ticket_counts_equal_training_fold_counts": true,
+    "validation_only_tickets_absent_from_counts": true,
+    "validation_size_equals_trainfold_count_plus_1": true,
+    "batch_independent_transform": true,
+    "nan_on_odd_inference_rows": {
+      "linear": 0,
+      "tree": 0
+    }
+  }
+}
