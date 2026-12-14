@@ -1,0 +1,187 @@
+{
+  "dataset": "adult",
+  "model_name": "hist_gb",
+  "model_sha256": "1d8a5f34de49141978363abb2efcccc52fc79d098a7b48ac3d9eade08a4f1d09",
+  "n_holdout": 9758,
+  "holdout_pos_rate": 0.2394,
+  "threshold": 0.38,
+  "threshold_source": "out-of-fold predictions on the train split",
+  "metrics": {
+    "accuracy": 0.8569,
+    "balanced_accuracy": 0.8191,
+    "precision": 0.6845,
+    "recall": 0.7466,
+    "f1": 0.7142,
+    "roc_auc": 0.9247,
+    "average_precision": 0.8189,
+    "brier_score": 0.0906
+  },
+  "metrics_ci95": {
+    "accuracy": [
+      0.8497,
+      0.8636
+    ],
+    "balanced_accuracy": [
+      0.8097,
+      0.8285
+    ],
+    "precision": [
+      0.6657,
+      0.7027
+    ],
+    "recall": [
+      0.7301,
+      0.7642
+    ],
+    "f1": [
+      0.6991,
+      0.7279
+    ],
+    "roc_auc": [
+      0.9193,
+      0.9299
+    ],
+    "average_precision": [
+      0.8052,
+      0.832
+    ],
+    "brier_score": [
+      0.087,
+      0.0941
+    ]
+  },
+  "metrics_at_0.5": {
+    "accuracy": 0.8691,
+    "balanced_accuracy": 0.7924,
+    "precision": 0.7708,
+    "recall": 0.6451,
+    "f1": 0.7024,
+    "roc_auc": 0.9247,
+    "average_precision": 0.8189,
+    "brier_score": 0.0906
+  },
+  "baseline": {
+    "description": "frozen Dummy baseline",
+    "metrics": {
+      "accuracy": 0.7606,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.2394,
+      "brier_score": 0.1821
+    }
+  },
+  "lift_over_baseline": {
+    "accuracy": 0.0963,
+    "balanced_accuracy": 0.3191,
+    "precision": 0.6845,
+    "recall": 0.7466,
+    "f1": 0.7142,
+    "roc_auc": 0.4247,
+    "average_precision": 0.5795,
+    "brier_score": -0.0915
+  },
+  "cv_vs_holdout": {
+    "metric": "roc_auc",
+    "cv_mean": 0.9283,
+    "cv_std": 0.0008,
+    "holdout": 0.9247,
+    "gap_in_cv_std": -4.5,
+    "flag": "much worse than CV: CV was optimistic or the split differs"
+  },
+  "calibration": {
+    "brier_score": 0.0906,
+    "ece_10_bins": 0.006
+  },
+  "slices": {
+    "sex": {
+      "groups": {
+        "Female": {
+          "n": 3232,
+          "base_rate": 0.104,
+          "selection_rate": 0.103,
+          "tpr": 0.6369,
+          "fpr": 0.0411,
+          "precision": 0.6426,
+          "accuracy": 0.9254,
+          "roc_auc": 0.9374
+        },
+        "Male": {
+          "n": 6526,
+          "base_rate": 0.3065,
+          "selection_rate": 0.3394,
+          "tpr": 0.765,
+          "fpr": 0.1513,
+          "precision": 0.6907,
+          "accuracy": 0.823,
+          "roc_auc": 0.9075
+        }
+      },
+      "equal_opportunity_gap_tpr": 0.1281,
+      "selection_rate_ratio_min_over_max": 0.3035
+    },
+    "race": {
+      "groups": {
+        "Amer-Indian-Eskimo": {
+          "n": 93,
+          "base_rate": 0.0968,
+          "selection_rate": 0.086,
+          "tpr": 0.4444,
+          "fpr": 0.0476,
+          "precision": 0.5,
+          "accuracy": 0.9032,
+          "roc_auc": 0.8664
+        },
+        "Asian-Pac-Islander": {
+          "n": 291,
+          "base_rate": 0.3058,
+          "selection_rate": 0.3574,
+          "tpr": 0.7528,
+          "fpr": 0.1832,
+          "precision": 0.6442,
+          "accuracy": 0.7973,
+          "roc_auc": 0.8799
+        },
+        "Black": {
+          "n": 923,
+          "base_rate": 0.117,
+          "selection_rate": 0.1278,
+          "tpr": 0.7222,
+          "fpr": 0.0491,
+          "precision": 0.661,
+          "accuracy": 0.9242,
+          "roc_auc": 0.9592
+        },
+        "Other": {
+          "n": 75,
+          "base_rate": 0.1333,
+          "selection_rate": 0.1067,
+          "tpr": 0.6,
+          "fpr": 0.0308,
+          "precision": 0.75,
+          "accuracy": 0.92,
+          "roc_auc": 0.94
+        },
+        "White": {
+          "n": 8376,
+          "base_rate": 0.2531,
+          "selection_rate": 0.2758,
+          "tpr": 0.7495,
+          "fpr": 0.1152,
+          "precision": 0.6879,
+          "accuracy": 0.8505,
+          "roc_auc": 0.9219
+        }
+      },
+      "equal_opportunity_gap_tpr": 0.3084,
+      "selection_rate_ratio_min_over_max": 0.2406
+    }
+  },
+  "bootstrap": {
+    "n_resamples": 1000,
+    "method": "percentile",
+    "seed": 0
+  }
+}

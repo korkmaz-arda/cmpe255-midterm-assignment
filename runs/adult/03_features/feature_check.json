@@ -1,0 +1,49 @@
+{
+  "status": "pass",
+  "problems": [],
+  "kinds": {
+    "linear": {
+      "output_width": 75,
+      "nan_after_transform": 0,
+      "logreg_cv_auc_mean": 0.917,
+      "logreg_cv_auc_std": 0.0026,
+      "raw_columns_used": [
+        "age",
+        "workclass",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "tree": {
+      "output_width": 8,
+      "nan_after_transform": 0,
+      "logreg_cv_auc_mean": 0.851,
+      "logreg_cv_auc_std": 0.0027,
+      "raw_columns_used": [
+        "age",
+        "workclass",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    }
+  },
+  "code_scan_warnings": [],
+  "raw_inputs": [
+    "age",
+    "workclass",
+    "education-num",
+    "marital-status",
+    "occupation",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week"
+  ]
+}

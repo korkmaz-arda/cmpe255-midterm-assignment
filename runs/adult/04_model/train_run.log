@@ -1,0 +1,30 @@
+[cv] dummy_prior                  balanced_accuracy=0.500±0.000  f1=0.000±0.000  roc_auc=0.500±0.000
+[time] ['dummy_prior'] 2s
+[cv] logreg                       balanced_accuracy=0.778±0.007  f1=0.683±0.010  roc_auc=0.917±0.003
+[time] ['logreg'] 3s
+[cv] logreg_tuned                 balanced_accuracy=0.780±0.007  f1=0.685±0.009  roc_auc=0.917±0.003
+[time] ['logreg_tuned'] 63s
+[cv] hist_gb                      balanced_accuracy=0.796±0.004  f1=0.709±0.005  roc_auc=0.928±0.001
+[time] ['hist_gb'] 16s
+[cv] hist_gb_tuned                balanced_accuracy=0.795±0.005  f1=0.709±0.007  roc_auc=0.928±0.001
+[time] ['hist_gb_tuned'] 821s
+[cv] ablation_logreg_no_splines   balanced_accuracy=0.768±0.006  f1=0.667±0.008  roc_auc=0.912±0.002
+[time] ['ablation_logreg_no_splines'] 2s
+[cv] ablation_logreg_no_capital_bins balanced_accuracy=0.772±0.005  f1=0.672±0.006  roc_auc=0.911±0.002
+[time] ['ablation_logreg_no_capital_bins'] 3s
+[cv] ablation_logreg_no_interaction balanced_accuracy=0.777±0.007  f1=0.681±0.010  roc_auc=0.917±0.003
+[time] ['ablation_logreg_no_interaction'] 4s
+[cv] ablation_logreg_minfreq_none balanced_accuracy=0.778±0.007  f1=0.683±0.010  roc_auc=0.917±0.003
+[time] ['ablation_logreg_minfreq_none'] 4s
+[cv] ablation_logreg_plain        balanced_accuracy=0.764±0.002  f1=0.658±0.003  roc_auc=0.905±0.002
+[time] ['ablation_logreg_plain'] 2s
+[cv] ablation_hist_gb_minfreq_none balanced_accuracy=0.796±0.004  f1=0.709±0.005  roc_auc=0.928±0.001
+[time] ['ablation_hist_gb_minfreq_none'] 8s
+[select] {"primary_metric": "roc_auc", "best_by_mean": "hist_gb", "chosen": "hist_gb", "rule": "simplest candidate within 1 fold-std of the best mean", "best_mean": 0.9283, "best_std": 0.0008, "chosen_mean": 0.9283}
+[cv] ablation_nocap_hist_gb       balanced_accuracy=0.755±0.004  f1=0.640±0.006  roc_auc=0.893±0.002
+[time] ['ablation_nocap_hist_gb'] 8s
+[cv] ablation_nocap_logreg        balanced_accuracy=0.747±0.004  f1=0.630±0.005  roc_auc=0.891±0.002
+[time] ['ablation_nocap_logreg'] 3s
+[threshold] {'threshold': 0.38, 'oof_f1_at_threshold': 0.7286, 'oof_f1_at_0.5': 0.7089, 'selected_on': 'out-of-fold predictions on the train split'} 4s
+[freeze] hist_gb sha256=1d8a5f34de49 threshold=0.38
+[done] hist_gb 1d8a5f34de49141978363abb2efcccc52fc79d098a7b48ac3d9eade08a4f1d09 0.38

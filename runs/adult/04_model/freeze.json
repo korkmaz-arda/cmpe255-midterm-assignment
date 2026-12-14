@@ -1,0 +1,28 @@
+{
+  "model_name": "hist_gb",
+  "model_sha256": "1d8a5f34de49141978363abb2efcccc52fc79d098a7b48ac3d9eade08a4f1d09",
+  "baseline_sha256": "f318d6527783c6a51736c6ace063bab3bf04528ec861e0f7f04d848c36e546b5",
+  "train_sha256": "1fc5c4f9ada1a724ea5044dd24c3eb804e1426aab0adb198aeb5348f00ac2011",
+  "threshold": 0.38,
+  "threshold_info": {
+    "threshold": 0.38,
+    "oof_f1_at_threshold": 0.7286,
+    "oof_f1_at_0.5": 0.7089,
+    "selected_on": "out-of-fold predictions on the train split"
+  },
+  "best_params": null,
+  "input_features": [
+    "age",
+    "workclass",
+    "education-num",
+    "marital-status",
+    "occupation",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week"
+  ],
+  "columns_passed": [],
+  "estimator": "Pipeline(prep:Pipeline -> model:HistGradientBoostingClassifier)",
+  "rationale": "Rule-based choice: select_model picked 'hist_gb' (best by mean: hist_gb, ROC-AUC 0.9283\u00b10.0008; logreg 0.9170\u00b10.0026; dummy_prior 0.5000\u00b10.0000). Threshold 0.38 maximises F1 on out-of-fold train predictions (OOF F1 0.7286 vs 0.7089 at 0.5). No-capital sensitivity (ablation_nocap_hist_gb) ROC-AUC 0.8928\u00b10.0021, reported only, not used for selection.",
+  "frozen_utc": "2026-12-14T07:54:15+00:00"
+}

@@ -1,0 +1,219 @@
+{
+  "computed_on": "train split only",
+  "n_rows": 39032,
+  "positive_rate_train": 0.239419,
+  "n_positive_train": 9345,
+  "missing_coding": {
+    "age": {
+      "n_nan": 0
+    },
+    "workclass": {
+      "n_nan": 2233,
+      "n_question_mark": 0,
+      "n_empty_string": 0
+    },
+    "fnlwgt": {
+      "n_nan": 0
+    },
+    "education": {
+      "n_nan": 0,
+      "n_question_mark": 0,
+      "n_empty_string": 0
+    },
+    "education-num": {
+      "n_nan": 0
+    },
+    "marital-status": {
+      "n_nan": 0,
+      "n_question_mark": 0,
+      "n_empty_string": 0
+    },
+    "occupation": {
+      "n_nan": 2241,
+      "n_question_mark": 0,
+      "n_empty_string": 0
+    },
+    "relationship": {
+      "n_nan": 0,
+      "n_question_mark": 0,
+      "n_empty_string": 0
+    },
+    "race": {
+      "n_nan": 0,
+      "n_question_mark": 0,
+      "n_empty_string": 0
+    },
+    "sex": {
+      "n_nan": 0,
+      "n_question_mark": 0,
+      "n_empty_string": 0
+    },
+    "capital-gain": {
+      "n_nan": 0
+    },
+    "capital-loss": {
+      "n_nan": 0
+    },
+    "hours-per-week": {
+      "n_nan": 0
+    },
+    "native-country": {
+      "n_nan": 674,
+      "n_question_mark": 0,
+      "n_empty_string": 0
+    }
+  },
+  "education_mapping": {
+    "education_levels_mapping_to_more_than_one_num": 0,
+    "num_levels_mapping_to_more_than_one_education": 0,
+    "is_one_to_one": true,
+    "mapping": {
+      "Preschool": 1,
+      "1st-4th": 2,
+      "5th-6th": 3,
+      "7th-8th": 4,
+      "9th": 5,
+      "10th": 6,
+      "11th": 7,
+      "12th": 8,
+      "HS-grad": 9,
+      "Some-college": 10,
+      "Assoc-voc": 11,
+      "Assoc-acdm": 12,
+      "Bachelors": 13,
+      "Masters": 14,
+      "Prof-school": 15,
+      "Doctorate": 16
+    }
+  },
+  "relationship_x_sex": {
+    "Husband": {
+      "Female": 1,
+      "Male": 15725
+    },
+    "Not-in-family": {
+      "Female": 4674,
+      "Male": 5365
+    },
+    "Other-relative": {
+      "Female": 543,
+      "Male": 657
+    },
+    "Own-child": {
+      "Female": 2679,
+      "Male": 3396
+    },
+    "Unmarried": {
+      "Female": 3176,
+      "Male": 943
+    },
+    "Wife": {
+      "Female": 1871,
+      "Male": 2
+    }
+  },
+  "relationship_x_marital": {
+    "Husband": {
+      "Divorced": 0,
+      "Married-AF-spouse": 9,
+      "Married-civ-spouse": 15717,
+      "Married-spouse-absent": 0,
+      "Never-married": 0,
+      "Separated": 0,
+      "Widowed": 0
+    },
+    "Not-in-family": {
+      "Divorced": 2899,
+      "Married-AF-spouse": 0,
+      "Married-civ-spouse": 20,
+      "Married-spouse-absent": 260,
+      "Never-married": 5648,
+      "Separated": 526,
+      "Widowed": 686
+    },
+    "Other-relative": {
+      "Divorced": 150,
+      "Married-AF-spouse": 1,
+      "Married-civ-spouse": 151,
+      "Married-spouse-absent": 42,
+      "Never-married": 735,
+      "Separated": 65,
+      "Widowed": 56
+    },
+    "Own-child": {
+      "Divorced": 362,
+      "Married-AF-spouse": 1,
+      "Married-civ-spouse": 112,
+      "Married-spouse-absent": 47,
+      "Never-married": 5412,
+      "Separated": 121,
+      "Widowed": 20
+    },
+    "Unmarried": {
+      "Divorced": 1900,
+      "Married-AF-spouse": 0,
+      "Married-civ-spouse": 0,
+      "Married-spouse-absent": 150,
+      "Never-married": 1093,
+      "Separated": 529,
+      "Widowed": 447
+    },
+    "Wife": {
+      "Divorced": 0,
+      "Married-AF-spouse": 17,
+      "Married-civ-spouse": 1856,
+      "Married-spouse-absent": 0,
+      "Never-married": 0,
+      "Separated": 0,
+      "Widowed": 0
+    }
+  },
+  "duplicates": {
+    "exact_duplicate_feature_rows_in_train": 3,
+    "duplicate_feature_rows_with_conflicting_label": 3,
+    "duplicate_rows_ignoring_fnlwgt": 5178
+  },
+  "capital": {
+    "capital_gain_zero_pct": 91.78,
+    "capital_loss_zero_pct": 95.24,
+    "capital_gain_99999_count": 202,
+    "capital_gain_99999_pos_rate": 1.0,
+    "both_nonzero_count": 0
+  },
+  "hours_per_week_99_count": 112,
+  "age_90_count": 48,
+  "pos_rate_by_group": {
+    "sex": {
+      "Female": {
+        "n": 12944,
+        "pos_rate": 0.1107
+      },
+      "Male": {
+        "n": 26088,
+        "pos_rate": 0.3033
+      }
+    },
+    "race": {
+      "Amer-Indian-Eskimo": {
+        "n": 377,
+        "pos_rate": 0.122
+      },
+      "Asian-Pac-Islander": {
+        "n": 1226,
+        "pos_rate": 0.261
+      },
+      "Black": {
+        "n": 3760,
+        "pos_rate": 0.1218
+      },
+      "Other": {
+        "n": 331,
+        "pos_rate": 0.1208
+      },
+      "White": {
+        "n": 33338,
+        "pos_rate": 0.2544
+      }
+    }
+  }
+}

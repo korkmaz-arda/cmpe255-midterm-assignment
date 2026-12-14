@@ -1,0 +1,712 @@
+{
+  "stage": "02_eda",
+  "computed_on": "train split only (dsguard.data.load_train)",
+  "facts": {
+    "n_rows_train": 39032,
+    "n_positive": 9345,
+    "n_negative": 29687,
+    "positive_rate": 0.2394,
+    "majority_class_accuracy": 0.7606,
+    "numeric": {
+      "age": {
+        "mean": 38.6437,
+        "median": 37.0,
+        "std": 13.6995,
+        "min": 17.0,
+        "max": 90.0,
+        "skew": 0.5542,
+        "p01": 17.0,
+        "p99": 74.0,
+        "zero_share": 0.0,
+        "n_at_max": 48,
+        "mean_pos_class": 44.2769,
+        "mean_neg_class": 36.8704,
+        "median_pos_class": 43.0,
+        "median_neg_class": 34.0,
+        "auc_insample_rank": 0.6821
+      },
+      "education_num": {
+        "mean": 10.0757,
+        "median": 10.0,
+        "std": 2.5657,
+        "min": 1.0,
+        "max": 16.0,
+        "skew": -0.3167,
+        "p01": 3.0,
+        "p99": 16.0,
+        "zero_share": 0.0,
+        "n_at_max": 464,
+        "mean_pos_class": 11.6047,
+        "mean_neg_class": 9.5943,
+        "median_pos_class": 12.0,
+        "median_neg_class": 9.0,
+        "auc_insample_rank": 0.7171
+      },
+      "capital_gain": {
+        "mean": 1090.0385,
+        "median": 0.0,
+        "std": 7558.6118,
+        "min": 0.0,
+        "max": 99999.0,
+        "skew": 11.7859,
+        "p01": 0.0,
+        "p99": 15024.0,
+        "zero_share": 0.9178,
+        "n_at_max": 202,
+        "mean_pos_class": 4095.7842,
+        "mean_neg_class": 143.8771,
+        "median_pos_class": 0.0,
+        "median_neg_class": 0.0,
+        "auc_insample_rank": 0.5897
+      },
+      "capital_loss": {
+        "mean": 88.957,
+        "median": 0.0,
+        "std": 405.9094,
+        "min": 0.0,
+        "max": 4356.0,
+        "skew": 4.5103,
+        "p01": 0.0,
+        "p99": 2001.0,
+        "zero_share": 0.9524,
+        "n_at_max": 1,
+        "mean_pos_class": 200.0078,
+        "mean_neg_class": 53.9999,
+        "median_pos_class": 0.0,
+        "median_neg_class": 0.0,
+        "auc_insample_rank": 0.5358
+      },
+      "hours_per_week": {
+        "mean": 40.4161,
+        "median": 40.0,
+        "std": 12.3937,
+        "min": 1.0,
+        "max": 99.0,
+        "skew": 0.2524,
+        "p01": 8.0,
+        "p99": 80.0,
+        "zero_share": 0.0,
+        "n_at_max": 112,
+        "mean_pos_class": 45.4595,
+        "mean_neg_class": 38.8285,
+        "median_pos_class": 40.0,
+        "median_neg_class": 40.0,
+        "auc_insample_rank": 0.6727
+      }
+    },
+    "age_n_at_90": 48,
+    "age_pos_rate_at_90": 0.2292,
+    "hours_n_at_99": 112,
+    "hours_n_eq_40": 18265,
+    "hours_share_eq_40": 0.4679,
+    "capital": {
+      "gain_nonzero_n": 3210,
+      "gain_nonzero_share": 0.0822,
+      "gain_nonzero_pos_rate": 0.6196,
+      "gain_zero_pos_rate": 0.2053,
+      "gain_99999_n": 202,
+      "gain_99999_pos_rate": 1.0,
+      "gain_n_distinct_nonzero": 121,
+      "gain_1_to_6999_n": 1574,
+      "gain_1_to_6999_pos_rate": 0.2363,
+      "gain_ge_7000_n": 1636,
+      "gain_ge_7000_pos_rate": 0.9884,
+      "gain_ge_7000_share_of_positives": 0.173,
+      "loss_nonzero_n": 1856,
+      "loss_nonzero_share": 0.0476,
+      "loss_nonzero_pos_rate": 0.5092,
+      "loss_zero_pos_rate": 0.226,
+      "loss_n_distinct_nonzero": 97,
+      "loss_1800_2000_n": 806,
+      "loss_1800_2000_pos_rate": 0.866,
+      "loss_other_nonzero_n": 1050,
+      "loss_other_nonzero_pos_rate": 0.2352,
+      "both_nonzero_n": 0,
+      "either_nonzero_n": 5066,
+      "either_nonzero_pos_rate": 0.5792,
+      "gain_nonzero_indicator_auc_insample": 0.5859,
+      "gain_ge_7000_indicator_auc_insample": 0.5862,
+      "net_capital_auc_insample": 0.5527,
+      "top_gain_values": {
+        "15024": {
+          "n": 407,
+          "pos_rate": 1.0
+        },
+        "7688": {
+          "n": 323,
+          "pos_rate": 1.0
+        },
+        "7298": {
+          "n": 295,
+          "pos_rate": 1.0
+        },
+        "99999": {
+          "n": 202,
+          "pos_rate": 1.0
+        },
+        "3103": {
+          "n": 123,
+          "pos_rate": 0.935
+        },
+        "5178": {
+          "n": 120,
+          "pos_rate": 1.0
+        },
+        "5013": {
+          "n": 99,
+          "pos_rate": 0.0
+        },
+        "4386": {
+          "n": 84,
+          "pos_rate": 0.8571
+        },
+        "3325": {
+          "n": 68,
+          "pos_rate": 0.0
+        },
+        "8614": {
+          "n": 62,
+          "pos_rate": 1.0
+        }
+      },
+      "top_loss_values": {
+        "1902": {
+          "n": 249,
+          "pos_rate": 0.9598
+        },
+        "1977": {
+          "n": 213,
+          "pos_rate": 1.0
+        },
+        "1887": {
+          "n": 192,
+          "pos_rate": 1.0
+        },
+        "1485": {
+          "n": 62,
+          "pos_rate": 0.6452
+        },
+        "2415": {
+          "n": 61,
+          "pos_rate": 1.0
+        },
+        "1602": {
+          "n": 57,
+          "pos_rate": 0.0
+        },
+        "1590": {
+          "n": 50,
+          "pos_rate": 0.0
+        },
+        "1848": {
+          "n": 50,
+          "pos_rate": 1.0
+        },
+        "1740": {
+          "n": 45,
+          "pos_rate": 0.0
+        },
+        "1876": {
+          "n": 43,
+          "pos_rate": 0.0
+        }
+      },
+      "gain_values_pure_label_n_values": 118,
+      "gain_rows_in_pure_label_values_share": 0.9343
+    },
+    "categorical": {
+      "workclass": {
+        "n_levels_non_missing": 8,
+        "levels": {
+          "Self-emp-inc": {
+            "n": 1330,
+            "pos_rate": 0.5474
+          },
+          "Federal-gov": {
+            "n": 1137,
+            "pos_rate": 0.394
+          },
+          "Local-gov": {
+            "n": 2522,
+            "pos_rate": 0.2934
+          },
+          "State-gov": {
+            "n": 1590,
+            "pos_rate": 0.2748
+          },
+          "Self-emp-not-inc": {
+            "n": 3104,
+            "pos_rate": 0.2748
+          },
+          "Private": {
+            "n": 27088,
+            "pos_rate": 0.2188
+          },
+          "Without-pay": {
+            "n": 20,
+            "pos_rate": 0.1
+          },
+          "MISSING": {
+            "n": 2233,
+            "pos_rate": 0.0945
+          },
+          "Never-worked": {
+            "n": 8,
+            "pos_rate": 0.0
+          }
+        },
+        "rare_levels_lt_1pct": [
+          "Without-pay",
+          "Never-worked"
+        ],
+        "rare_rows_n": 28,
+        "max_minus_min_level_rate": 0.5474,
+        "auc_insample_level_rate": 0.5833
+      },
+      "marital_status": {
+        "n_levels_non_missing": 7,
+        "levels": {
+          "Married-civ-spouse": {
+            "n": 17856,
+            "pos_rate": 0.447
+          },
+          "Married-AF-spouse": {
+            "n": 28,
+            "pos_rate": 0.3571
+          },
+          "Divorced": {
+            "n": 5311,
+            "pos_rate": 0.1015
+          },
+          "Married-spouse-absent": {
+            "n": 499,
+            "pos_rate": 0.0902
+          },
+          "Widowed": {
+            "n": 1209,
+            "pos_rate": 0.0893
+          },
+          "Separated": {
+            "n": 1241,
+            "pos_rate": 0.0629
+          },
+          "Never-married": {
+            "n": 12888,
+            "pos_rate": 0.0453
+          }
+        },
+        "rare_levels_lt_1pct": [
+          "Married-AF-spouse"
+        ],
+        "rare_rows_n": 28,
+        "max_minus_min_level_rate": 0.4017,
+        "auc_insample_level_rate": 0.771
+      },
+      "occupation": {
+        "n_levels_non_missing": 14,
+        "levels": {
+          "Exec-managerial": {
+            "n": 4901,
+            "pos_rate": 0.4811
+          },
+          "Prof-specialty": {
+            "n": 4913,
+            "pos_rate": 0.4519
+          },
+          "Armed-Forces": {
+            "n": 12,
+            "pos_rate": 0.4167
+          },
+          "Protective-serv": {
+            "n": 763,
+            "pos_rate": 0.3198
+          },
+          "Tech-support": {
+            "n": 1147,
+            "pos_rate": 0.2842
+          },
+          "Sales": {
+            "n": 4406,
+            "pos_rate": 0.2635
+          },
+          "Craft-repair": {
+            "n": 4899,
+            "pos_rate": 0.2221
+          },
+          "Transport-moving": {
+            "n": 1898,
+            "pos_rate": 0.2013
+          },
+          "Adm-clerical": {
+            "n": 4482,
+            "pos_rate": 0.1421
+          },
+          "Machine-op-inspct": {
+            "n": 2384,
+            "pos_rate": 0.1242
+          },
+          "Farming-fishing": {
+            "n": 1210,
+            "pos_rate": 0.1174
+          },
+          "MISSING": {
+            "n": 2241,
+            "pos_rate": 0.0942
+          },
+          "Handlers-cleaners": {
+            "n": 1673,
+            "pos_rate": 0.0658
+          },
+          "Other-service": {
+            "n": 3919,
+            "pos_rate": 0.0416
+          },
+          "Priv-house-serv": {
+            "n": 184,
+            "pos_rate": 0.0109
+          }
+        },
+        "rare_levels_lt_1pct": [
+          "Armed-Forces",
+          "Priv-house-serv"
+        ],
+        "rare_rows_n": 196,
+        "max_minus_min_level_rate": 0.4703,
+        "auc_insample_level_rate": 0.7301
+      }
+    },
+    "missing_rate": {
+      "age": 0.0,
+      "workclass": 0.0572,
+      "education_num": 0.0,
+      "marital_status": 0.0,
+      "occupation": 0.0574,
+      "capital_gain": 0.0,
+      "capital_loss": 0.0,
+      "hours_per_week": 0.0
+    },
+    "missing_workclass_n": 2233,
+    "missing_occupation_n": 2241,
+    "missing_both_n": 2233,
+    "missing_occupation_only_n": 8,
+    "missing_occupation_only_workclass_levels": {
+      "Never-worked": 8
+    },
+    "missing_workclass_only_n": 0,
+    "missing_occupation_pos_rate": 0.0942,
+    "present_occupation_pos_rate": 0.2483,
+    "missing_occupation_age_mean": 40.2557,
+    "missing_occupation_hours_mean": 31.8554,
+    "present_occupation_hours_mean": 40.9375,
+    "missing_occupation_age_ge_60_share": 0.2664,
+    "present_occupation_age_ge_60_share": 0.0716,
+    "missing_any_allowed_rows_n": 2241,
+    "pos_rate_by_age_band": {
+      "(45, 50]": {
+        "n": 3785,
+        "pos_rate": 0.3976
+      },
+      "(50, 55]": {
+        "n": 2864,
+        "pos_rate": 0.383
+      },
+      "(40, 45]": {
+        "n": 4542,
+        "pos_rate": 0.3697
+      },
+      "(55, 60]": {
+        "n": 2140,
+        "pos_rate": 0.335
+      },
+      "(35, 40]": {
+        "n": 4996,
+        "pos_rate": 0.3267
+      },
+      "(60, 65]": {
+        "n": 1436,
+        "pos_rate": 0.2772
+      },
+      "(30, 35]": {
+        "n": 5218,
+        "pos_rate": 0.2365
+      },
+      "(65, 70]": {
+        "n": 737,
+        "pos_rate": 0.2225
+      },
+      "(70, 90]": {
+        "n": 680,
+        "pos_rate": 0.1765
+      },
+      "(25, 30]": {
+        "n": 4949,
+        "pos_rate": 0.1311
+      },
+      "(20, 25]": {
+        "n": 4811,
+        "pos_rate": 0.0303
+      },
+      "(16, 20]": {
+        "n": 2874,
+        "pos_rate": 0.0014
+      }
+    },
+    "pos_rate_by_hours_band": {
+      "(50, 60]": {
+        "n": 2972,
+        "pos_rate": 0.4371
+      },
+      "(45, 50]": {
+        "n": 4190,
+        "pos_rate": 0.4253
+      },
+      "(40, 45]": {
+        "n": 2884,
+        "pos_rate": 0.3568
+      },
+      "(60, 99]": {
+        "n": 1366,
+        "pos_rate": 0.3536
+      },
+      "(39, 40]": {
+        "n": 18265,
+        "pos_rate": 0.2122
+      },
+      "(35, 39]": {
+        "n": 1072,
+        "pos_rate": 0.1754
+      },
+      "(30, 35]": {
+        "n": 1967,
+        "pos_rate": 0.1342
+      },
+      "(0, 20]": {
+        "n": 3574,
+        "pos_rate": 0.0677
+      },
+      "(20, 30]": {
+        "n": 2742,
+        "pos_rate": 0.0667
+      }
+    },
+    "pos_rate_by_education_num": {
+      "16": {
+        "n": 464,
+        "pos_rate": 0.7414
+      },
+      "15": {
+        "n": 649,
+        "pos_rate": 0.7411
+      },
+      "14": {
+        "n": 2129,
+        "pos_rate": 0.5519
+      },
+      "13": {
+        "n": 6406,
+        "pos_rate": 0.4124
+      },
+      "12": {
+        "n": 1292,
+        "pos_rate": 0.2655
+      },
+      "11": {
+        "n": 1669,
+        "pos_rate": 0.2546
+      },
+      "10": {
+        "n": 8647,
+        "pos_rate": 0.1899
+      },
+      "9": {
+        "n": 12672,
+        "pos_rate": 0.1586
+      },
+      "8": {
+        "n": 522,
+        "pos_rate": 0.0766
+      },
+      "6": {
+        "n": 1121,
+        "pos_rate": 0.0624
+      },
+      "4": {
+        "n": 759,
+        "pos_rate": 0.0619
+      },
+      "5": {
+        "n": 610,
+        "pos_rate": 0.0525
+      },
+      "3": {
+        "n": 405,
+        "pos_rate": 0.0494
+      },
+      "7": {
+        "n": 1427,
+        "pos_rate": 0.047
+      },
+      "2": {
+        "n": 197,
+        "pos_rate": 0.0305
+      },
+      "1": {
+        "n": 63,
+        "pos_rate": 0.0159
+      }
+    },
+    "age_peak_band": "(45, 50]",
+    "age_peak_band_pos_rate": 0.3976,
+    "age_lt_25_pos_rate": 0.0125,
+    "age_ge_65_pos_rate": 0.2045,
+    "edu_le_9_pos_rate": 0.129,
+    "edu_13_pos_rate": 0.4124,
+    "edu_ge_14_pos_rate": 0.6169,
+    "married_civ_or_af_share": 0.4582,
+    "married_civ_or_af_pos_rate": 0.4468,
+    "not_married_pos_rate": 0.064,
+    "married_x_education": {
+      "married_edu_le_9": {
+        "n": 7867,
+        "pos_rate": 0.2607
+      },
+      "married_edu_10_12": {
+        "n": 4714,
+        "pos_rate": 0.4501
+      },
+      "married_edu_ge_13": {
+        "n": 5303,
+        "pos_rate": 0.72
+      },
+      "not_married_edu_le_9": {
+        "n": 9909,
+        "pos_rate": 0.0244
+      },
+      "not_married_edu_10_12": {
+        "n": 6894,
+        "pos_rate": 0.0418
+      },
+      "not_married_edu_ge_13": {
+        "n": 4345,
+        "pos_rate": 0.1896
+      }
+    },
+    "or_edu_ge13_vs_le9_married": 7.2921,
+    "or_edu_ge13_vs_le9_not_married": 9.3545,
+    "married_hours_gt40_pos_rate": 0.5542,
+    "married_hours_le40_pos_rate": 0.3783,
+    "not_married_hours_gt40_pos_rate": 0.1645,
+    "not_married_hours_le40_pos_rate": 0.0373,
+    "or_hours_gt40_vs_le40_married": 2.0438,
+    "or_hours_gt40_vs_le40_not_married": 5.0818,
+    "hours_99_pos_rate": 0.2857,
+    "spearman_max_abs_offdiag": 0.1629,
+    "spearman": {
+      "age__education_num": 0.062,
+      "age__capital_gain": 0.1234,
+      "age__capital_loss": 0.0561,
+      "age__hours_per_week": 0.1517,
+      "education_num__capital_gain": 0.117,
+      "education_num__capital_loss": 0.0784,
+      "education_num__hours_per_week": 0.1629,
+      "capital_gain__capital_loss": -0.0668,
+      "capital_gain__hours_per_week": 0.0909,
+      "capital_loss__hours_per_week": 0.058
+    },
+    "cramers_v_workclass_occupation": 0.4002,
+    "cramers_v_marital_occupation": 0.1318,
+    "cramers_v_workclass_marital": 0.0857,
+    "never_married_age_mean": 28.1265,
+    "married_civ_age_mean": 43.3822,
+    "never_married_age_lt_25_share": 0.4606,
+    "education_to_education_num_max_levels_per_value": 1,
+    "rows_duplicating_another_on_allowed_cols_n": 14052,
+    "rows_duplicating_another_on_allowed_cols_share": 0.36,
+    "duplicate_groups_on_allowed_cols_n": 4067,
+    "duplicate_groups_conflicting_labels_n": 1068,
+    "duplicate_groups_max_size": 37,
+    "duplicate_rows_pos_rate": 0.1906,
+    "unique_rows_pos_rate": 0.2669,
+    "slice_base_rates": {
+      "sex": {
+        "Male": {
+          "n": 26088,
+          "pos_rate": 0.3033
+        },
+        "Female": {
+          "n": 12944,
+          "pos_rate": 0.1107
+        }
+      },
+      "race": {
+        "Asian-Pac-Islander": {
+          "n": 1226,
+          "pos_rate": 0.261
+        },
+        "White": {
+          "n": 33338,
+          "pos_rate": 0.2544
+        },
+        "Amer-Indian-Eskimo": {
+          "n": 377,
+          "pos_rate": 0.122
+        },
+        "Black": {
+          "n": 3760,
+          "pos_rate": 0.1218
+        },
+        "Other": {
+          "n": 331,
+          "pos_rate": 0.1208
+        }
+      }
+    },
+    "female_male_pos_rate_ratio": 0.365,
+    "female_married_civ_share": 0.155,
+    "male_married_civ_share": 0.6086,
+    "female_hours_mean": 36.3894,
+    "male_hours_mean": 42.414,
+    "female_married_pos_rate": 0.4531,
+    "male_married_pos_rate": 0.446,
+    "female_not_married_pos_rate": 0.0479,
+    "male_not_married_pos_rate": 0.0813,
+    "female_capital_gain_nonzero_share": 0.0578,
+    "male_capital_gain_nonzero_share": 0.0944,
+    "race_sex_counts": {
+      "Amer-Indian-Eskimo": {
+        "Female": 150,
+        "Male": 227
+      },
+      "Asian-Pac-Islander": {
+        "Female": 429,
+        "Male": 797
+      },
+      "Black": {
+        "Female": 1848,
+        "Male": 1912
+      },
+      "Other": {
+        "Female": 132,
+        "Male": 199
+      },
+      "White": {
+        "Female": 10385,
+        "Male": 22953
+      }
+    },
+    "association_auc_insample_ranked": {
+      "marital_status": 0.771,
+      "occupation": 0.7301,
+      "education_num": 0.7171,
+      "age": 0.6821,
+      "hours_per_week": 0.6727,
+      "capital_gain": 0.5897,
+      "capital_gain_ge_7000_indicator": 0.5862,
+      "workclass": 0.5833,
+      "net_capital": 0.5527,
+      "capital_loss": 0.5358
+    },
+    "association_auc_insample_max": 0.771,
+    "leakage_warn_threshold_auc": 0.85
+  }
+}

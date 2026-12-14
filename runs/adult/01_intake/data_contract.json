@@ -1,0 +1,33 @@
+{
+  "dataset": "adult",
+  "target": "income_gt_50k",
+  "positive_class_meaning": "person's annual income is above $50K (raw class '>50K')",
+  "prediction_moment": "when a person's census/survey answers are recorded (demographics, education, work, hours, capital gains/losses for the year), before the income bracket is known",
+  "allowed_features": [
+    "age",
+    "workclass",
+    "education-num",
+    "marital-status",
+    "occupation",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week"
+  ],
+  "excluded_features": [
+    {"column": "fnlwgt", "category": "low-quality", "reason": "CPS survey sampling weight (how many people the row represents), a property of the survey design rather than the person, and not available for a new individual being scored."},
+    {"column": "education", "category": "redundant", "reason": "Exact 1:1 mapping to education-num on train (16 levels, no conflicts); education-num keeps the same information in ordinal form."},
+    {"column": "sex", "category": "sensitive", "reason": "Protected attribute; not used as a direct input for an individual targeting/screening decision, kept for evaluation slicing only."},
+    {"column": "race", "category": "sensitive", "reason": "Protected attribute; not used as a direct input for an individual targeting/screening decision, kept for evaluation slicing only."},
+    {"column": "native-country", "category": "sensitive", "reason": "National origin is a protected attribute; not used as a direct input, kept for evaluation slicing only."},
+    {"column": "relationship", "category": "sensitive", "reason": "Near-exact proxy for the excluded sex column (Husband 15725/15726 male, Wife 1871/1873 female on train) and otherwise overlaps marital-status, so it would reintroduce sex."}
+  ],
+  "sensitive_attributes": ["sex", "race", "native-country", "age", "marital-status"],
+  "notes": [
+    "Policy choice: sex, race and native-country are excluded as direct model inputs; age and marital-status are allowed as inputs because they carry legitimate life-cycle/household earnings information, but they are listed as sensitive so the evaluator slices by them. The orchestrator may overturn this policy; if so, update this contract rather than the features code.",
+    "Excluding sex/race does not remove disparity: proxies remain (marital-status, occupation, hours-per-week). Slice results on sex and race (configured slice_columns) must be reported either way.",
+    "Missing values in workclass (5.72%), occupation (5.74%) and native-country (1.73%) are already NaN in train.csv (no '?' strings remain). Impute inside the pipeline; an explicit 'missing' category is acceptable.",
+    "capital-gain is top-coded at 99999 (202 train rows, all positive) and both capital columns are mostly zero (91.78% / 95.24%). They are self-reported for the survey year, not derived from the income bracket, so they are allowed; the leakage critic should confirm plausibility.",
+    "No allowed column has single-feature CV AUC >= 0.85 (max: marital-status 0.770); no post-outcome column exists.",
+    "Excluded columns are still present in train.csv; the feature-engineer must drop them (e.g. ColumnTransformer selecting only allowed_features)."
+  ]
+}

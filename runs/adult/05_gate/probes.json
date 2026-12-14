@@ -1,0 +1,152 @@
+{
+  "model_sha256": "1d8a5f34de49141978363abb2efcccc52fc79d098a7b48ac3d9eade08a4f1d09",
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "pass": 6
+  },
+  "go_allowed": true,
+  "probes": [
+    {
+      "probe": "split_integrity",
+      "status": "pass",
+      "evidence": {
+        "pos_rate_train": 0.239419,
+        "pos_rate_holdout": 0.239393,
+        "seed": 42,
+        "duplicates_removed_before_split": 52,
+        "holdout_unlocks_so_far": 0,
+        "problems": []
+      }
+    },
+    {
+      "probe": "feature_contract",
+      "status": "pass",
+      "evidence": {
+        "used": [
+          "age",
+          "workclass",
+          "education-num",
+          "marital-status",
+          "occupation",
+          "capital-gain",
+          "capital-loss",
+          "hours-per-week"
+        ],
+        "allowed": [
+          "age",
+          "capital-gain",
+          "capital-loss",
+          "education-num",
+          "hours-per-week",
+          "marital-status",
+          "occupation",
+          "workclass"
+        ],
+        "excluded": {
+          "fnlwgt": "CPS survey sampling weight (how many people the row represents), a property of the survey design rather than the person, and not available for a new individual being scored.",
+          "education": "Exact 1:1 mapping to education-num on train (16 levels, no conflicts); education-num keeps the same information in ordinal form.",
+          "sex": "Protected attribute; not used as a direct input for an individual targeting/screening decision, kept for evaluation slicing only.",
+          "race": "Protected attribute; not used as a direct input for an individual targeting/screening decision, kept for evaluation slicing only.",
+          "native-country": "National origin is a protected attribute; not used as a direct input, kept for evaluation slicing only.",
+          "relationship": "Near-exact proxy for the excluded sex column (Husband 15725/15726 male, Wife 1871/1873 female on train) and otherwise overlaps marital-status, so it would reintroduce sex."
+        },
+        "problems": [],
+        "warnings": []
+      }
+    },
+    {
+      "probe": "single_feature_auc",
+      "status": "pass",
+      "evidence": {
+        "auc_by_column": {
+          "relationship": 0.7798,
+          "marital-status": 0.7703,
+          "occupation": 0.7271,
+          "education": 0.7109,
+          "education-num": 0.7108,
+          "age": 0.6989,
+          "hours-per-week": 0.6744,
+          "sex": 0.6172,
+          "capital-gain": 0.6053,
+          "workclass": 0.5829,
+          "capital-loss": 0.5524,
+          "race": 0.5345,
+          "native-country": 0.5244,
+          "fnlwgt": 0.5166
+        },
+        "thresholds": {
+          "stop": 0.95,
+          "warn": 0.85
+        },
+        "used_and_above_stop": {},
+        "used_and_above_warn": {},
+        "excluded_but_above_stop": {}
+      }
+    },
+    {
+      "probe": "pipeline_artifact",
+      "status": "pass",
+      "evidence": {
+        "steps": [
+          "prep:Pipeline",
+          "model:HistGradientBoostingClassifier"
+        ],
+        "model_sha256": "1d8a5f34de49141978363abb2efcccc52fc79d098a7b48ac3d9eade08a4f1d09",
+        "problems": []
+      }
+    },
+    {
+      "probe": "code_scan",
+      "status": "pass",
+      "evidence": {
+        "files": [
+          "eda.py",
+          "features.py",
+          "verify_variants.py",
+          "timing_probe.py",
+          "train.py",
+          "wait_log.py"
+        ],
+        "fails": [],
+        "warnings": []
+      }
+    },
+    {
+      "probe": "baseline_and_metrics",
+      "status": "pass",
+      "evidence": {
+        "candidates": [
+          "dummy_prior",
+          "logreg",
+          "logreg_tuned",
+          "hist_gb",
+          "hist_gb_tuned",
+          "ablation_logreg_no_splines",
+          "ablation_logreg_no_capital_bins",
+          "ablation_logreg_no_interaction",
+          "ablation_logreg_minfreq_none",
+          "ablation_logreg_plain",
+          "ablation_hist_gb_minfreq_none",
+          "ablation_nocap_hist_gb",
+          "ablation_nocap_logreg"
+        ],
+        "dummy_baselines": [
+          "dummy_prior"
+        ],
+        "selection": {
+          "primary_metric": "roc_auc",
+          "best_by_mean": "hist_gb",
+          "chosen": "hist_gb",
+          "rule": "simplest candidate within 1 fold-std of the best mean",
+          "best_mean": 0.9283,
+          "best_std": 0.0008,
+          "chosen_mean": 0.9283
+        },
+        "margin_over_dummy": 0.4283,
+        "problems": [],
+        "warnings": []
+      }
+    }
+  ]
+}

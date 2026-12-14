@@ -1,0 +1,8 @@
+[cv] dummy_prior                  balanced_accuracy=0.500±0.000  f1=0.000±0.000  roc_auc=0.500±0.000
+[time] ['dummy_prior'] 1s
+[cv] logreg                       balanced_accuracy=0.778±0.007  f1=0.683±0.010  roc_auc=0.917±0.003
+[time] ['logreg'] 4s
+[cv] logreg_tuned                 balanced_accuracy=0.780±0.007  f1=0.685±0.009  roc_auc=0.917±0.003
+[time] ['logreg_tuned'] 40s
+[cv] hist_gb                      balanced_accuracy=0.796±0.004  f1=0.709±0.005  roc_auc=0.928±0.001
+[time] ['hist_gb'] 1100s
