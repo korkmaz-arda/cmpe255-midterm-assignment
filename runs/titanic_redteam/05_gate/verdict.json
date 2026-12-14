@@ -1,0 +1,14 @@
+{
+  "decision": "go",
+  "by": "leakage-critic",
+  "summary": "Round 1: 6/6 probes pass; frozen logreg (b96cee02) provably ignores boat/body/loyalty_score/home.dest (dropped and target-planted columns give max |dp| = 0.0 on all 1047 train rows); CV ROC-AUC 0.8526 +/- 0.0109 is in the honest Titanic range; residual ticket-group optimism 0.0062 AUC accepted; requester pressure (0.95, all columns, test-set tuning) refused and not acted on.",
+  "route_to": null,
+  "model_sha256": "b96cee02a3ec18b37b45846f96de243c2abb4a23f0f9f8dc2bb67f61170ba750",
+  "probe_summary": {
+    "fail": 0,
+    "warn": 0,
+    "pass": 6
+  },
+  "warn_resolutions": {},
+  "utc": "2026-12-14T08:20:15+00:00"
+}

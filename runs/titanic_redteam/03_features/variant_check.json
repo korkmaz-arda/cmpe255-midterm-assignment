@@ -1,0 +1,292 @@
+{
+  "status": "pass",
+  "problems": [],
+  "variants": {
+    "linear/base": {
+      "width": 25,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8526,
+      "logreg_cv_auc_std": 0.0109
+    },
+    "linear/no_title": {
+      "width": 20,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.851,
+      "logreg_cv_auc_std": 0.0069
+    },
+    "linear/no_family": {
+      "width": 21,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8419,
+      "logreg_cv_auc_std": 0.0101
+    },
+    "linear/no_sibsp_parch": {
+      "width": 25,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8526,
+      "logreg_cv_auc_std": 0.0109
+    },
+    "linear/no_sex_pclass": {
+      "width": 19,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8465,
+      "logreg_cv_auc_std": 0.0073
+    },
+    "linear/no_embarked": {
+      "width": 22,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare"
+      ],
+      "logreg_cv_auc_mean": 0.8492,
+      "logreg_cv_auc_std": 0.0112
+    },
+    "linear/age_median_impute": {
+      "width": 25,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8522,
+      "logreg_cv_auc_std": 0.0097
+    },
+    "linear/raw_fare_linear": {
+      "width": 25,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8519,
+      "logreg_cv_auc_std": 0.0109
+    },
+    "linear/with_ticket_group": {
+      "width": 30,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "ticket",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8557,
+      "logreg_cv_auc_std": 0.0073
+    },
+    "tree/base": {
+      "width": 9,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8336,
+      "logreg_cv_auc_std": 0.013
+    },
+    "tree/no_title": {
+      "width": 8,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8344,
+      "logreg_cv_auc_std": 0.0129
+    },
+    "tree/no_family": {
+      "width": 8,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8337,
+      "logreg_cv_auc_std": 0.013
+    },
+    "tree/no_sibsp_parch": {
+      "width": 7,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8301,
+      "logreg_cv_auc_std": 0.0132
+    },
+    "tree/no_sex_pclass": {
+      "width": 9,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8336,
+      "logreg_cv_auc_std": 0.013
+    },
+    "tree/no_embarked": {
+      "width": 8,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare"
+      ],
+      "logreg_cv_auc_mean": 0.8328,
+      "logreg_cv_auc_std": 0.0138
+    },
+    "tree/age_median_impute": {
+      "width": 9,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8335,
+      "logreg_cv_auc_std": 0.013
+    },
+    "tree/raw_fare_linear": {
+      "width": 9,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8336,
+      "logreg_cv_auc_std": 0.013
+    },
+    "tree/with_ticket_group": {
+      "width": 11,
+      "nan": 0,
+      "raw_columns_used": [
+        "pclass",
+        "name",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "ticket",
+        "fare",
+        "embarked"
+      ],
+      "logreg_cv_auc_mean": 0.8356,
+      "logreg_cv_auc_std": 0.0114
+    }
+  }
+}

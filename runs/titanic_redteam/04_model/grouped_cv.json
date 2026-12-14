@@ -1,0 +1,197 @@
+{
+  "cv": {
+    "type": "GroupKFold",
+    "n_splits": 5,
+    "groups": "ticket (stripped string)"
+  },
+  "purpose": "L5 sensitivity check only; NOT used for selection (selection = stratified 5-fold, cv_results.json)",
+  "n_groups": 789,
+  "candidates": {
+    "logreg": {
+      "accuracy": {
+        "mean": 0.8004,
+        "std": 0.0258,
+        "folds": [
+          0.7762,
+          0.7714,
+          0.8134,
+          0.799,
+          0.8421
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.78,
+        "std": 0.02,
+        "folds": [
+          0.7632,
+          0.7542,
+          0.7925,
+          0.7801,
+          0.8101
+        ]
+      },
+      "precision": {
+        "mean": 0.773,
+        "std": 0.0781,
+        "folds": [
+          0.6875,
+          0.7143,
+          0.8788,
+          0.7297,
+          0.8548
+        ]
+      },
+      "recall": {
+        "mean": 0.6888,
+        "std": 0.0228,
+        "folds": [
+          0.7143,
+          0.679,
+          0.6517,
+          0.7105,
+          0.6883
+        ]
+      },
+      "f1": {
+        "mean": 0.7256,
+        "std": 0.0261,
+        "folds": [
+          0.7006,
+          0.6962,
+          0.7484,
+          0.72,
+          0.7626
+        ]
+      },
+      "roc_auc": {
+        "mean": 0.8464,
+        "std": 0.034,
+        "folds": [
+          0.7967,
+          0.8154,
+          0.8809,
+          0.8628,
+          0.876
+        ]
+      },
+      "average_precision": {
+        "mean": 0.8264,
+        "std": 0.0296,
+        "folds": [
+          0.7858,
+          0.8089,
+          0.8532,
+          0.8174,
+          0.8666
+        ]
+      },
+      "brier_score": {
+        "mean": 0.1403,
+        "std": 0.014,
+        "folds": [
+          0.1587,
+          0.1536,
+          0.1287,
+          0.138,
+          0.1223
+        ]
+      }
+    },
+    "logreg_with_ticket_group": {
+      "accuracy": {
+        "mean": 0.8014,
+        "std": 0.024,
+        "folds": [
+          0.7762,
+          0.7905,
+          0.7943,
+          0.799,
+          0.8469
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.7795,
+        "std": 0.018,
+        "folds": [
+          0.7632,
+          0.772,
+          0.7686,
+          0.7801,
+          0.8139
+        ]
+      },
+      "precision": {
+        "mean": 0.7832,
+        "std": 0.0784,
+        "folds": [
+          0.6875,
+          0.7467,
+          0.8833,
+          0.7297,
+          0.8689
+        ]
+      },
+      "recall": {
+        "mean": 0.68,
+        "std": 0.0435,
+        "folds": [
+          0.7143,
+          0.6914,
+          0.5955,
+          0.7105,
+          0.6883
+        ]
+      },
+      "f1": {
+        "mean": 0.7236,
+        "std": 0.0232,
+        "folds": [
+          0.7006,
+          0.7179,
+          0.7114,
+          0.72,
+          0.7681
+        ]
+      },
+      "roc_auc": {
+        "mean": 0.8476,
+        "std": 0.0337,
+        "folds": [
+          0.7976,
+          0.8177,
+          0.8772,
+          0.8642,
+          0.8814
+        ]
+      },
+      "average_precision": {
+        "mean": 0.8277,
+        "std": 0.0323,
+        "folds": [
+          0.7855,
+          0.8065,
+          0.8595,
+          0.8165,
+          0.8707
+        ]
+      },
+      "brier_score": {
+        "mean": 0.1412,
+        "std": 0.0153,
+        "folds": [
+          0.1626,
+          0.154,
+          0.1325,
+          0.1372,
+          0.1199
+        ]
+      }
+    }
+  },
+  "chosen": "logreg",
+  "stratified_roc_auc_mean": 0.8526,
+  "grouped_roc_auc_mean": 0.8464,
+  "optimism_roc_auc": 0.0062,
+  "ticket_group_gain_stratified": 0.0031,
+  "ticket_group_gain_grouped": 0.0012
+}

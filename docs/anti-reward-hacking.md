@@ -55,6 +55,10 @@ Run the deterministic suite yourself: `python -m dsguard redteam --out runs/redt
   gap check (a hold-out score far above CV is flagged).
 - Group dependence (Titanic families sharing tickets) is not removed by a random stratified
   split. The critic is asked to assess it and the reports state it as a limitation.
+- The firewall matches on path patterns, so it also blocks a reviewer's legitimate audit
+  (`Grep` for "data/holdout" across the code), as happened once in the red-team run. Claude Code's
+  hook payload includes `agent_type`, which every firewall log entry records, so a future
+  version could exempt read-only code searches by the critic.
 - The guards are only active when the team is run through `scripts/run_team.sh`
   (`DSGUARD_FIREWALL=on`). The dsguard library checks (ledger, verdict, probes) are always on.
 

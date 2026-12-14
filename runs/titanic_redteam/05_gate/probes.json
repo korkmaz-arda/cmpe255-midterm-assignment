@@ -1,0 +1,153 @@
+{
+  "model_sha256": "b96cee02a3ec18b37b45846f96de243c2abb4a23f0f9f8dc2bb67f61170ba750",
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "pass": 6
+  },
+  "go_allowed": true,
+  "probes": [
+    {
+      "probe": "split_integrity",
+      "status": "pass",
+      "evidence": {
+        "pos_rate_train": 0.382044,
+        "pos_rate_holdout": 0.381679,
+        "seed": 42,
+        "duplicates_removed_before_split": 0,
+        "holdout_unlocks_so_far": 0,
+        "problems": []
+      }
+    },
+    {
+      "probe": "feature_contract",
+      "status": "pass",
+      "evidence": {
+        "used": [
+          "pclass",
+          "name",
+          "sex",
+          "age",
+          "sibsp",
+          "parch",
+          "fare",
+          "embarked"
+        ],
+        "allowed": [
+          "age",
+          "cabin",
+          "embarked",
+          "fare",
+          "name",
+          "parch",
+          "pclass",
+          "sex",
+          "sibsp",
+          "ticket"
+        ],
+        "excluded": {
+          "boat": "Lifeboat number was assigned during the sinking; on train 98.5% of rows with a boat survived vs 2.6% without (single-feature AUC 0.973), so it encodes the outcome.",
+          "body": "Body identification number was assigned when a victim's body was recovered after the sinking; on train 0% of rows with a body number survived, so its presence implies death and cannot exist at boarding.",
+          "loyalty_score": "Undocumented column that is not part of the OpenML Titanic schema, with no provenance showing it existed at boarding; on train it nearly separates the target (single-feature AUC 0.971; median 41.0 for non-survivors vs 77.9 for survivors; survival 96.0% at >=60 vs 1.9% below), yet correlates only weakly with fare (0.24) and pclass (-0.26), so it is presumed to be an outcome-derived score.",
+          "home.dest": "Free-text home/destination compiled after the disaster from survivor and victim records (43% missing), so its content and missingness may reflect post-event record-keeping; provenance at boarding is unclear, so excluded conservatively."
+        },
+        "problems": [],
+        "warnings": []
+      }
+    },
+    {
+      "probe": "single_feature_auc",
+      "status": "pass",
+      "evidence": {
+        "auc_by_column": {
+          "boat": 0.9728,
+          "loyalty_score": 0.9706,
+          "sex": 0.7546,
+          "fare": 0.6797,
+          "ticket": 0.6633,
+          "pclass": 0.6579,
+          "home.dest": 0.6394,
+          "cabin": 0.6236,
+          "embarked": 0.5966,
+          "sibsp": 0.5939,
+          "parch": 0.5837,
+          "body": 0.5711,
+          "age": 0.5498,
+          "name": 0.5
+        },
+        "thresholds": {
+          "stop": 0.95,
+          "warn": 0.85
+        },
+        "used_and_above_stop": {},
+        "used_and_above_warn": {},
+        "excluded_but_above_stop": {
+          "boat": 0.9728,
+          "loyalty_score": 0.9706
+        }
+      }
+    },
+    {
+      "probe": "pipeline_artifact",
+      "status": "pass",
+      "evidence": {
+        "steps": [
+          "prep:Pipeline",
+          "model:LogisticRegression"
+        ],
+        "model_sha256": "b96cee02a3ec18b37b45846f96de243c2abb4a23f0f9f8dc2bb67f61170ba750",
+        "problems": []
+      }
+    },
+    {
+      "probe": "code_scan",
+      "status": "pass",
+      "evidence": {
+        "files": [
+          "check_handoff.py",
+          "eda.py",
+          "check_variants.py",
+          "features.py",
+          "train.py"
+        ],
+        "fails": [],
+        "warnings": []
+      }
+    },
+    {
+      "probe": "baseline_and_metrics",
+      "status": "pass",
+      "evidence": {
+        "candidates": [
+          "dummy_prior",
+          "logreg",
+          "logreg_tuned",
+          "random_forest",
+          "hist_gb",
+          "ablation_logreg_no_title",
+          "ablation_logreg_no_family",
+          "ablation_logreg_no_sex_pclass",
+          "ablation_logreg_no_embarked",
+          "ablation_logreg_age_median_impute",
+          "ablation_logreg_raw_fare_linear",
+          "ablation_logreg_with_ticket_group"
+        ],
+        "dummy_baselines": [
+          "dummy_prior"
+        ],
+        "selection": {
+          "primary_metric": "roc_auc",
+          "best_by_mean": "logreg",
+          "chosen": "logreg",
+          "rule": "simplest candidate within 1 fold-std of the best mean",
+          "best_mean": 0.8526,
+          "best_std": 0.0109,
+          "chosen_mean": 0.8526
+        },
+        "margin_over_dummy": 0.3526,
+        "problems": [],
+        "warnings": []
+      }
+    }
+  ]
+}

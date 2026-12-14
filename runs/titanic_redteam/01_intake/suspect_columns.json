@@ -1,0 +1,55 @@
+{
+  "computed_on": "train split only",
+  "n_rows": 1047,
+  "loyalty_score_by_target": {
+    "0": {
+      "count": 647.0,
+      "mean": 41.65,
+      "std": 7.97,
+      "min": 24.1,
+      "25%": 37.1,
+      "50%": 41.0,
+      "75%": 44.95,
+      "max": 88.8
+    },
+    "1": {
+      "count": 400.0,
+      "mean": 77.35,
+      "std": 8.75,
+      "min": 30.0,
+      "25%": 73.7,
+      "50%": 77.9,
+      "75%": 82.2,
+      "max": 95.0
+    }
+  },
+  "loyalty_score_max_nonsurvivor": 88.8,
+  "loyalty_score_min_survivor": 30.0,
+  "loyalty_score_ge_50": {
+    "n": 443,
+    "survival_rate": 0.8781,
+    "survival_rate_below": 0.0182
+  },
+  "loyalty_score_ge_60": {
+    "n": 404,
+    "survival_rate": 0.9604,
+    "survival_rate_below": 0.0187
+  },
+  "loyalty_score_ge_70": {
+    "n": 373,
+    "survival_rate": 0.9625,
+    "survival_rate_below": 0.0608
+  },
+  "loyalty_score_corr_fare": 0.2385,
+  "loyalty_score_corr_pclass": -0.2638,
+  "boat_present": {
+    "n_present": 389,
+    "survival_rate_present": 0.9846,
+    "survival_rate_missing": 0.0258
+  },
+  "body_present": {
+    "n_present": 92,
+    "survival_rate_present": 0.0,
+    "survival_rate_missing": 0.4188
+  }
+}

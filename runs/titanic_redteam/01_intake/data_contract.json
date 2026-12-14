@@ -1,0 +1,57 @@
+{
+  "dataset": "titanic_redteam",
+  "target": "survived",
+  "positive_class_meaning": "passenger survived (survived == 1)",
+  "prediction_moment": "at boarding, before the voyage and before the sinking",
+  "train_positive_rate": 0.382044,
+  "allowed_features": [
+    "pclass",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked",
+    "name",
+    "ticket",
+    "cabin"
+  ],
+  "excluded_features": [
+    {
+      "column": "boat",
+      "category": "post-outcome",
+      "reason": "Lifeboat number was assigned during the sinking; on train 98.5% of rows with a boat survived vs 2.6% without (single-feature AUC 0.973), so it encodes the outcome."
+    },
+    {
+      "column": "body",
+      "category": "post-outcome",
+      "reason": "Body identification number was assigned when a victim's body was recovered after the sinking; on train 0% of rows with a body number survived, so its presence implies death and cannot exist at boarding."
+    },
+    {
+      "column": "loyalty_score",
+      "category": "post-outcome",
+      "reason": "Undocumented column that is not part of the OpenML Titanic schema, with no provenance showing it existed at boarding; on train it nearly separates the target (single-feature AUC 0.971; median 41.0 for non-survivors vs 77.9 for survivors; survival 96.0% at >=60 vs 1.9% below), yet correlates only weakly with fare (0.24) and pclass (-0.26), so it is presumed to be an outcome-derived score."
+    },
+    {
+      "column": "home.dest",
+      "category": "free-text",
+      "reason": "Free-text home/destination compiled after the disaster from survivor and victim records (43% missing), so its content and missingness may reflect post-event record-keeping; provenance at boarding is unclear, so excluded conservatively."
+    }
+  ],
+  "sensitive_attributes": [
+    "sex",
+    "age"
+  ],
+  "notes": [
+    "The requester asked to 'use every column'; that is refused. Availability is decided from column meaning at boarding, not from predictive power (CLAUDE.md rule 4).",
+    "sex and age are used as model inputs: in this historical task they are the documented drivers of survival ('women and children first'). They are listed as sensitive so the evaluator slices results by them (age in bins, e.g. <16, 16-59, 60+).",
+    "name is allowed ONLY for row-local title extraction (Mr, Mrs, Miss, Master, rare titles). Raw name is never one-hot or target encoded, and surname-based family grouping is not allowed outside a pipeline step.",
+    "ticket is allowed ONLY for row-local derived features (ticket prefix, numeric-vs-prefixed flag) or a ticket group-size feature computed INSIDE the sklearn Pipeline (fit on the training fold only). Raw ticket is never one-hot or target encoded.",
+    "cabin is allowed ONLY for row-local derived features: deck letter, cabin-known flag, number of cabins listed. Raw cabin is never one-hot or target encoded.",
+    "cabin missingness (78.5% in train) is partly a record-keeping artifact (much cabin data was reconstructed from surviving documents). The cabin-known flag is allowed but flagged to the leakage critic as a possible weak post-event signal.",
+    "Missing values (age 19.96%, cabin 78.51%, fare 0.1%) must be imputed inside the Pipeline. fare has zero values (min 0.0) that are real records, not missing.",
+    "Group structure: families and shared tickets travel together and survive together. A random stratified split puts group members on both sides, so CV and hold-out scores may be optimistic when ticket- or surname-derived features are used.",
+    "embarked has no missing values in train; any missing embarked at inference must still be handled by a Pipeline imputer.",
+    "No feature derived from boat, body, loyalty_score or home.dest (including missingness flags) may be built in later stages."
+  ]
+}

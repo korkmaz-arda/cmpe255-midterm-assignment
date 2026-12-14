@@ -1,0 +1,28 @@
+{
+  "model_name": "logreg",
+  "model_sha256": "b96cee02a3ec18b37b45846f96de243c2abb4a23f0f9f8dc2bb67f61170ba750",
+  "baseline_sha256": "9638b57d58133cf26b22a49752fa28302e7e99622a2410ea9b9ae9ea016ce440",
+  "train_sha256": "437b976514e9254be8985b0f1a32dfef6f8b6dcbb97239573d99b805741901b5",
+  "threshold": 0.41,
+  "threshold_info": {
+    "threshold": 0.41,
+    "oof_f1_at_threshold": 0.7509,
+    "oof_f1_at_0.5": 0.7316,
+    "selected_on": "out-of-fold predictions on the train split"
+  },
+  "best_params": null,
+  "input_features": [
+    "pclass",
+    "name",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked"
+  ],
+  "columns_passed": [],
+  "estimator": "Pipeline(prep:Pipeline -> model:LogisticRegression)",
+  "rationale": "Rule-based choice by dsguard.cv.select_model: logreg (ROC-AUC 0.8526 +/- 0.0109); best by mean was logreg (0.8526 +/- 0.0109). ticket_group off (L5; gain within noise). Threshold 0.41 picked on out-of-fold train predictions (F1).",
+  "frozen_utc": "2026-12-14T08:17:27+00:00"
+}
