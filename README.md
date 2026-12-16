@@ -8,7 +8,7 @@ baselines and a multi-metric panel, and a hold-out that is opened exactly once.
 The team runs end to end on **Adult Income** and **Titanic**. A **red-team run** shows
 the guards catching planted cheats.
 
-> **Video walkthrough:** _link to be added_
+> **Video walkthrough:** https://youtu.be/TtTzv1KcNNc
 
 ## Results
 
